@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dow4-units.395632882.workers.dev/sitemap.xml
