@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="ga4-id" content="G-EH47XBJ3GL">
+<title>Dawn of War 4 Patch Notes — Patch 1, Patch 2 &amp; Dev Update</title>
+<meta name="description" content="Dawn of War 4 patch notes in one place: Patch 1 (10 Dec), Patch 2 (17 Dec) and the 18 Dec development update — Ork/Walker balance, input fixes, matchmaking, 100+ decals.">
+<link rel="canonical" href="https://dow4-units.395632882.workers.dev/patch-notes/">
+<style>
+
+:root{--ink:#1a1a1a;--muted:#5f5e5a;--line:#e2e2dc;--bg:#faf9f6;--card:#fff;--accent:#185fa5;--ok:#3b6d11;--okbg:#eaf3de;--warn:#854f0b;--warnbg:#faeeda;--chip:#efece4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:16px}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);background:var(--card)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding:15px 20px}
+.brand{font-weight:600;font-size:16px;letter-spacing:-.2px}
+.brand a{color:inherit;text-decoration:none}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;margin-left:18px}
+nav a:hover{color:var(--accent)}
+h1{font-size:31px;line-height:1.25;letter-spacing:-.6px;margin:34px 0 10px;font-weight:600}
+.lede{color:var(--muted);font-size:17px;margin-bottom:22px;max-width:720px}
+.fresh{background:var(--warnbg);border:1px solid #efd9a8;border-radius:10px;padding:12px 14px;font-size:13.5px;color:var(--warn);margin-bottom:22px}
+.crumbs{font-size:13px;color:var(--muted);margin:22px 0 0}
+.crumbs a{color:var(--accent);text-decoration:none}
+section{margin:40px 0}
+h2{font-size:22px;font-weight:600;letter-spacing:-.3px;margin-bottom:12px}
+h3{font-size:16.5px;font-weight:600;margin:20px 0 6px}
+p{color:var(--muted);margin-bottom:12px}
+ul,ol{color:var(--muted);padding-left:22px;margin-bottom:12px}
+li{margin-bottom:6px}
+a{color:var(--accent)}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 6px}
+.stat{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stat b{display:block;font-size:24px;letter-spacing:-.4px;color:var(--ink)}
+.stat span{font-size:13px;color:var(--muted)}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chips button{font:inherit;font-size:13.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
+.chips button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+#q{width:100%;padding:11px 13px;font-size:15px;font-family:inherit;border:1px solid var(--line);border-radius:9px}
+.count{font-size:13px;color:var(--muted);margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0 18px;background:var(--card)}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f5f4ef;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:600;white-space:nowrap}
+td.ctr{white-space:nowrap;color:var(--muted);font-size:13px}
+td.u{font-weight:600}
+.hide{display:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none;color:inherit}
+.card b{display:block;font-size:15.5px}
+.card span{font-size:13px;color:var(--muted)}
+.card:hover{border-color:var(--accent)}
+.faq{border-top:1px solid var(--line);padding:16px 0 0;margin-top:16px}
+.faq h3{margin:0 0 5px;color:var(--ink);font-size:16px}
+.faq p{margin:0;font-size:14.5px}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 42px;font-size:13px;color:var(--muted)}
+footer p{margin-bottom:8px;font-size:13px}
+.disclaimer{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:14px 16px;font-size:13px;color:var(--muted);margin-top:16px}
+@media(max-width:700px){h1{font-size:24px}nav a{margin-left:10px;font-size:13px}.wrap{padding:0 14px}table{font-size:12.5px}}
+
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand"><a href="/">DoW4 Units</a></div>
+    <nav>
+      <a href="/">All units</a>
+      <a href="/space-marines/">Space Marines</a>
+      <a href="/orks/">Orks</a>
+      <a href="/necrons/">Necrons</a>
+      <a href="/adeptus-mechanicus/">AdMech</a>
+      <a href="/build-order/">Build order</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+
+  <h1>Dawn of War 4 Patch Notes &amp; Development Updates</h1>
+  <p class="lede">Every official balance pass and development update since launch, in one place: Patch 1 (10 December 2026), Patch 2 (17 December 2026) and the development update that followed on 18 December.</p>
+
+  <div class="fresh"><div><b>Latest: Patch 2 (17 Dec 2026).</b> Balance work focused on the Orks and Walker units, plus gameplay and stability fixes, quality-of-life improvements and 100+ new Space Marine decals for the Painter. A development update on 18 December set out what comes next.</div></div>
+
+  <section>
+    <h2>Patch index</h2>
+    <table>
+      <thead><tr><th>Date</th><th>Update</th><th>What changed (official summary)</th></tr></thead>
+      <tbody>
+        <tr><td>10 Dec 2026</td><td><b>Patch 1</b></td><td>First major patch: input responsiveness across all modes (input and unit selection, cursor-lock fix, build-menu hotkeys, numpad modifiers); faster matchmaking (wider search band, faster widening in the first three minutes, matchmaking timer, saved preferences); Multiplayer and Last Stand balance; fixes and quality-of-life changes.</td></tr>
+        <tr><td>17 Dec 2026</td><td><b>Patch 2</b></td><td>Balance changes focused on the Orks and Walker units; gameplay and stability fixes; quality-of-life improvements; Painter expanded with 100+ new Space Marine decals.</td></tr>
+        <tr><td>18 Dec 2026</td><td><b>Development Update</b></td><td>Post-launch priorities: performance optimisation, stability, battlefield responsiveness, unit behaviour, gameplay balancing and fair play in online matches — with a look ahead to 2027.</td></tr>
+      </tbody>
+    </table>
+    <p>Official notes: <a href="https://store.steampowered.com/news/app/2272360" rel="nofollow noopener" target="_blank">Dawn of War IV news on Steam</a>. This page is an unofficial summary.</p>
+  </section>
+
+  <section>
+    <h2>Patch 2 in detail — Orks, Walkers and the Painter</h2>
+    <ul>
+      <li><b>Balance:</b> the Ork roster and Walker units are the focus of the changes.</li>
+      <li><b>Painter:</b> over 100 new Space Marine decals, including emblems from chapters tied to the upcoming Astartes II animation — Retributors, Blood Angels, Scythes of the Emperor, Sons of Medusa and Mortifactors — plus Carcharodons, Raptors, Flesh Tearers, Black Dragons and Iron Snakes.</li>
+      <li><b>Stability and QoL:</b> gameplay and stability fixes plus a range of quality-of-life improvements.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Patch 1 in detail — input, matchmaking, balance</h2>
+    <ul>
+      <li><b>Input responsiveness:</b> improved input and unit selection to reduce input delay in all modes, including multiplayer and co-op; fixed mouse cursor locking in fullscreen; fixed build-menu hotkeys and numpad modifiers with control groups.</li>
+      <li><b>Matchmaking:</b> shorter searches for players in a similar rating band — wider starting tolerance, faster widening in the first three minutes, a matchmaking timer and saved preferences.</li>
+      <li><b>Balance and fixes:</b> Multiplayer and Last Stand balancing, bug fixes and quality-of-life changes.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Development Update — what's next</h2>
+    <p>The 18 December update names the team's ongoing priorities: further performance optimisation and loading times, stability, battlefield responsiveness, unit behaviour, gameplay balancing and fair play in online matches. It also looks ahead to how the war will expand in 2027; details of that are not announced yet.</p>
+  </section>
+
+  <section>
+    <h2>What this means for the unit pages</h2>
+    <p>The unit lists on this site were compiled from launch-window sources (data checked 18 December 2026) and do not fully reflect every Patch 1 or Patch 2 change. Treat the <a href="/">unit pages</a> and <a href="/build-order/">build order</a> notes as an overview, and check the official patch notes before acting on a specific number.</p>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <div class="faq"><h3>What is the latest Dawn of War 4 patch?</h3><p>Patch 2, released 17 December 2026. It focuses on Orks and Walker balance, with fixes, quality-of-life changes and 100+ new Space Marine decals for the Painter. A development update followed on 18 December.</p></div>
+    <div class="faq"><h3>Where are the official patch notes?</h3><p>On the game's Steam news hub: <a href="https://store.steampowered.com/news/app/2272360" rel="nofollow noopener" target="_blank">store.steampowered.com/news/app/2272360</a>. This page is a fan summary.</p></div>
+    <div class="faq"><h3>Did Patch 2 change the Orks?</h3><p>Yes — Orks and Walker units were the focus of Patch 2's balance changes.</p></div>
+    <div class="faq"><h3>What are the new Painter decals?</h3><p>100+ Space Marine decals, including Retributors, Blood Angels, Scythes of the Emperor, Sons of Medusa and Mortifactors (Astartes II chapters), plus Carcharodons, Raptors, Flesh Tearers, Black Dragons and Iron Snakes.</p></div>
+  </section>
+
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Sources:</b> KING Art faction deep dives and Steam announcements, <a href="https://www.wargamer.com/warhammer-40k-dawn-of-war-4/units" rel="nofollow noopener" target="_blank">Wargamer unit roster</a>, <a href="https://gamewatcher.com/warhammer-40k-dawn-of-war-4/units/canoptek-scarabs" rel="nofollow noopener" target="_blank">GameWatcher unit pages</a>, <a href="https://dawnofwar4.mgn.gg/units-list" rel="nofollow noopener" target="_blank">MGN unit list</a> and <a href="https://dow4builds.win/" rel="nofollow noopener" target="_blank">DoW4Builds</a> (build orders). Data checked 18 December 2026.</p>
+    <p class="legal-links"><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></p>
+    <p class="disclaimer">Unofficial fan resource. Warhammer 40,000 and Dawn of War are trademarks of their respective owners; this site is not affiliated with KING Art, Deep Silver, Games Workshop or Sega. Facts and figures come from public announcements and community sources, and may change with patches. No liability is accepted for decisions made based on this page.</p>
+  </div>
+</footer>
+
+<script src="/cookie-consent.js" defer></script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "77e2b0d5337241bfb50f466ede884472"}'></script>
+</body>
+</html>
