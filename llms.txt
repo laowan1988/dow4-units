@@ -1,0 +1,30 @@
+# Dawn of War 4 Units
+
+> Dawn of War 4 (DoW4) unit roster, stats, types and build orders — 70 squads, vehicles, walkers, constructs and commanders across the four launch armies.
+
+Key facts:
+
+- Dawn of War 4 is developed by KING Art; the four launch armies are Space Marines, Orks, Necrons and Adeptus Mechanicus.
+- 70 combat units and commanders are named on the roster (data checked 18 December 2026), compiled from KING Art faction deep dives, Steam announcements, Wargamer's roster, GameWatcher and MGN.
+- Patch 2 (17 December 2026): balance changes focused on Orks and Walker units, gameplay and stability fixes, quality-of-life improvements and 100+ new Space Marine decals.
+- Unit notes were compiled before Patch 2 - verify values in game before acting, because balance changes with patches.
+
+## Pages
+
+- [About — Dawn of War 4 Units](https://dow4-units.395632882.workers.dev/about/): About Dawn of War 4 Units: an unofficial fan unit database for Warhammer 40,000: Dawn of War IV, its sources and disclaimer.
+- [Dawn of War 4 Adeptus Mechanicus Units — Full List (2026)](https://dow4-units.395632882.workers.dev/adeptus-mechanicus/): All 14 Adeptus Mechanicus units in Dawn of War 4: Skitarii, Kataphrons, Kastelan Robots, Onager Dunecrawler, Knight Castellan and more.
+- [Dawn of War 4 Build Order — Openers for All 4 Factions](https://dow4-units.395632882.workers.dev/build-order/): Dawn of War 4 build orders by faction: Space Marines, Orks, Necrons and Adeptus Mechanicus openers with style and what each one does. Updated December 2026.
+- [Contact — Dawn of War 4 Units](https://dow4-units.395632882.workers.dev/contact/): Contact Dawn of War 4 Units: corrections, copyright requests and everything else.
+- [Dawn of War 4 Units — Full Roster, Stats & Types (2026)](https://dow4-units.395632882.workers.dev/): Every Dawn of War 4 unit by faction: Space Marines, Orks, Necrons and Adeptus Mechanicus. Filterable roster with unit types, roles and confirmed stats.
+- [Dawn of War 4 Necron Units — Full List & Costs (2026)](https://dow4-units.395632882.workers.dev/necrons/): All 15 Necron units in Dawn of War 4 with Dominion costs: Warriors, Immortals, Scarabs, Deathmarks, Monolith, Void Dragon and more.
+- [Dawn of War 4 Ork Units — Full List & Roles (2026)](https://dow4-units.395632882.workers.dev/orks/): All 22 Ork units in Dawn of War 4: Boyz, Gretchin, Squighog Riders, Meganobz, Gorkanaut, Warbosses and more. Full list with types and roles.
+- [Dawn of War 4 Patch Notes — Patch 1, Patch 2 & Dev Update](https://dow4-units.395632882.workers.dev/patch-notes/): Dawn of War 4 patch notes in one place: Patch 1 (10 Dec), Patch 2 (17 Dec) and the 18 Dec dev update — Ork/Walker balance, input fixes, matchmaking, decals.
+- [Privacy Policy — Dawn of War 4 Units](https://dow4-units.395632882.workers.dev/privacy-policy/): Privacy Policy for Dawn of War 4 Units: no accounts, browser-only filters, server logs and Google advertising disclosures.
+- [Dawn of War 4 Space Marine Units — Full List & Roles (2026)](https://dow4-units.395632882.workers.dev/space-marines/): All 19 Space Marine units in Dawn of War 4: Intercessors, Terminators, Dreadnoughts, Gladiator tanks, chapters and roles. Full list with types and notes.
+- [Terms of Use — Dawn of War 4 Units](https://dow4-units.395632882.workers.dev/terms/): Terms of Use for Dawn of War 4 Units: an independent fan site, information only, acceptable use and limitation of liability.
+
+## Notes
+
+- Independent fan guide, not affiliated with KING Art, Deep Silver, Games Workshop, Sega or the Dawn of War franchise owners.
+- Every page carries FAQPage JSON-LD mirrored from its visible FAQ; the home page also carries WebSite JSON-LD.
+- Rebuild: python build.py regenerates pages, sitemap.xml, JSON-LD and this llms.txt.
