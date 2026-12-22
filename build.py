@@ -1,0 +1,933 @@
+# -*- coding: utf-8 -*-
+"""Build the dow4-units static site (Dawn of War 4 unit database).
+
+Writes:
+  index.html                         (targets: dawn of war 4 units)
+  space-marines/index.html           (targets: dawn of war 4 space marine units)
+  orks/index.html                    (targets: dawn of war 4 ork units)
+  necrons/index.html                 (targets: dawn of war 4 necron units)
+  adeptus-mechanicus/index.html      (targets: dawn of war 4 admech units)
+  build-order/index.html             (targets: dawn of war 4 build order)
+  robots.txt, sitemap.xml, README.md
+"""
+import os
+import html
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+BASE = "https://dow4-units.395632882.workers.dev"
+
+CSS = """
+:root{--ink:#1a1a1a;--muted:#5f5e5a;--line:#e2e2dc;--bg:#faf9f6;--card:#fff;--accent:#185fa5;--ok:#3b6d11;--okbg:#eaf3de;--warn:#854f0b;--warnbg:#faeeda;--chip:#efece4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:16px}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);background:var(--card)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding:15px 20px}
+.brand{font-weight:600;font-size:16px;letter-spacing:-.2px}
+.brand a{color:inherit;text-decoration:none}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;margin-left:18px}
+nav a:hover{color:var(--accent)}
+h1{font-size:31px;line-height:1.25;letter-spacing:-.6px;margin:34px 0 10px;font-weight:600}
+.lede{color:var(--muted);font-size:17px;margin-bottom:22px;max-width:720px}
+.fresh{background:var(--warnbg);border:1px solid #efd9a8;border-radius:10px;padding:12px 14px;font-size:13.5px;color:var(--warn);margin-bottom:22px}
+.crumbs{font-size:13px;color:var(--muted);margin:22px 0 0}
+.crumbs a{color:var(--accent);text-decoration:none}
+section{margin:40px 0}
+h2{font-size:22px;font-weight:600;letter-spacing:-.3px;margin-bottom:12px}
+h3{font-size:16.5px;font-weight:600;margin:20px 0 6px}
+p{color:var(--muted);margin-bottom:12px}
+ul,ol{color:var(--muted);padding-left:22px;margin-bottom:12px}
+li{margin-bottom:6px}
+a{color:var(--accent)}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 6px}
+.stat{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stat b{display:block;font-size:24px;letter-spacing:-.4px;color:var(--ink)}
+.stat span{font-size:13px;color:var(--muted)}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chips button{font:inherit;font-size:13.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
+.chips button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+#q{width:100%;padding:11px 13px;font-size:15px;font-family:inherit;border:1px solid var(--line);border-radius:9px}
+.count{font-size:13px;color:var(--muted);margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0 18px;background:var(--card)}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f5f4ef;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:600;white-space:nowrap}
+td.ctr{white-space:nowrap;color:var(--muted);font-size:13px}
+td.u{font-weight:600}
+.hide{display:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none;color:inherit}
+.card b{display:block;font-size:15.5px}
+.card span{font-size:13px;color:var(--muted)}
+.card:hover{border-color:var(--accent)}
+.faq{border-top:1px solid var(--line);padding:16px 0 0;margin-top:16px}
+.faq h3{margin:0 0 5px;color:var(--ink);font-size:16px}
+.faq p{margin:0;font-size:14.5px}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 42px;font-size:13px;color:var(--muted)}
+footer p{margin-bottom:8px;font-size:13px}
+.disclaimer{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:14px 16px;font-size:13px;color:var(--muted);margin-top:16px}
+@media(max-width:700px){h1{font-size:24px}nav a{margin-left:10px;font-size:13px}.wrap{padding:0 14px}table{font-size:12.5px}}
+"""
+
+NAV = """<header>
+  <div class="wrap">
+    <div class="brand"><a href="/">DoW4 Units</a></div>
+    <nav>
+      <a href="/">All units</a>
+      <a href="/space-marines/">Space Marines</a>
+      <a href="/orks/">Orks</a>
+      <a href="/necrons/">Necrons</a>
+      <a href="/adeptus-mechanicus/">AdMech</a>
+      <a href="/build-order/">Build order</a>
+    </nav>
+  </div>
+</header>"""
+
+FOOTER = """<footer>
+  <div class="wrap">
+    <p><b>Sources:</b> KING Art faction deep dives and Steam announcements, <a href="https://www.wargamer.com/warhammer-40k-dawn-of-war-4/units" rel="nofollow noopener" target="_blank">Wargamer unit roster</a>, <a href="https://gamewatcher.com/warhammer-40k-dawn-of-war-4/units/canoptek-scarabs" rel="nofollow noopener" target="_blank">GameWatcher unit pages</a>, <a href="https://dawnofwar4.mgn.gg/units-list" rel="nofollow noopener" target="_blank">MGN unit list</a> and <a href="https://dow4builds.win/" rel="nofollow noopener" target="_blank">DoW4Builds</a> (build orders). Data checked 18 December 2026.</p>
+    <p class="legal-links"><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></p>
+    <p class="disclaimer">Unofficial fan resource. Warhammer 40,000 and Dawn of War are trademarks of their respective owners; this site is not affiliated with KING Art, Deep Silver, Games Workshop or Sega. Facts and figures come from public announcements and community sources, and may change with patches. No liability is accepted for decisions made based on this page.</p>
+  </div>
+</footer>"""
+
+# ---------------------------------------------------------------------------
+# UNIT DATA
+# name, type, role note, dominion cost (Necrons only)
+# ---------------------------------------------------------------------------
+FACTIONS = {
+    "space-marines": {
+        "name": "Space Marines",
+        "plural": "Space Marine units",
+        "adj": "Space Marine",
+        "count_word": "19",
+        "title": "Dawn of War 4 Space Marine Units — Full List & Roles (2026)",
+        "desc": "All 19 Space Marine units in Dawn of War 4: Intercessors, Terminators, Dreadnoughts, Gladiator tanks, chapters and roles. Full list with types and notes.",
+        "h1": "Dawn of War 4 Space Marine Units",
+        "lede": "All 19 Space Marine squads, walkers, tanks and commanders in Dawn of War 4 — including the Deathwing and Ravenwing units exclusive to the Dark Angels.",
+        "units": [
+            ("Intercessors", "Infantry", "Bolt Rifle, Auto Bolt Rifle or Stalker Bolt Rifle; optional grenade launcher; Sergeant weapon options", ""),
+            ("Assault Intercessors", "Melee infantry", "Also deployable with jump packs", ""),
+            ("Infiltrators", "Infantry", "Invisible at a distance; capture points; marksman carbines; omni-scrambler", ""),
+            ("Eliminators", "Sniper infantry", "Invisible at a distance; anti-infantry bolt rifles or anti-tank laser rifles", ""),
+            ("Eradicators", "Infantry", "Heavy anti-tank weapons for vehicles and fortifications", ""),
+            ("Outriders", "Bike", "Fast attack bikes", ""),
+            ("Bladeguard Veterans", "Elite infantry", "", ""),
+            ("Terminators", "Elite infantry", "Can teleport", ""),
+            ("Deathwing", "Elite infantry", "Dark Angels only; slow; power fists", ""),
+            ("Ravenwing", "Bike", "Dark Angels only; hit-and-run bikers", ""),
+            ("Invictor Warsuit", "Walker", "", ""),
+            ("Redemptor Dreadnought", "Walker", "Anti-horde or anti-elite main gun options", ""),
+            ("Gladiator Reaper", "Vehicle", "Anti-infantry variant", ""),
+            ("Gladiator Lancer", "Vehicle", "Long-range anti-tank variant", ""),
+            ("Gladiator Valiant", "Vehicle", "Short-range anti-tank variant", ""),
+            ("Repulsor Executioner", "Vehicle", "Limited transport capacity", ""),
+            ("Drop Pod", "Reserves entry", "Brings reserves down from orbit", ""),
+            ("Phobos Captain", "Commander", "Leader unit", ""),
+            ("Lion El'Jonson", "Commander", "Dark Angels Primarch; small role", ""),
+        ],
+        "mech_title": "How Space Marines play",
+        "mech": """<p>Space Marines are an elite army built around quality over quantity: fewer units than any other faction, but each squad is tough and upgradeable. Every unit carries an energy shield that absorbs damage before health; shields regenerate out of combat.</p>
+<ul>
+<li><b>Orbital reserves and drop pods:</b> units can be held in orbit and dropped by pod into any area you have vision on. A Drop Pod is listed as a roster entry that brings reserves down.</li>
+<li><b>Thunderhawk relay:</b> a late-game structure lets you redeploy squads to another part of the map — useful for switching flanks on big maps.</li>
+<li><b>Structure tiers:</b> in the pre-release build, squads came out of three structures — Chapel Barracks (Infiltrators, Intercessors, Assault Squads, Eliminators, Invictor Warsuit), Sanctum (Bladeguard Veterans, Eradicators, Terminators, Redemptor Dreadnought) and Armory (Outriders, Gladiator Reaper, Repulsor Executioner).</li>
+</ul>
+<p>The downside: high cost. Losing a squad costs more than it does for Orks, so spare units and drop pods are better than walking across the map.</p>""",
+        "extra_title": "Blood Ravens vs Dark Angels",
+        "extra": """<p>Both chapters share most of the roster, but their commanders and exclusive units differ. The Blood Ravens lean on stealth and psychic support (Captain Silas, Chief Librarian Jonah Orion); the Dark Angels bring heavier firepower and defence — Deathwing (slow, power fists), Ravenwing (hit-and-run bikes), Chaplain Ezrael and Captain Astoran in Terminator armour, plus Lion El'Jonson in a small role.</p>""",
+        "faqs": [
+            ("How many Space Marine units are in Dawn of War 4?", "19 Space Marine units and commanders are confirmed by name: 13 core units plus Drop Pod, the Dark Angels exclusives Deathwing and Ravenwing, and two commanders (Phobos Captain, Lion El'Jonson)."),
+            ("Which Space Marine units are Dark Angels only?", "Deathwing, Ravenwing and Lion El'Jonson. Everything else is shared with the Blood Ravens."),
+            ("What is the best Space Marine unit?", "There is no single ranking. Intercessors and Assault Intercessors are the backbone; Terminators and the Redemptor Dreadnought are the heavy hitters; Eliminators are the sniper option. Check the role notes above."),
+        ],
+    },
+    "orks": {
+        "name": "Orks",
+        "plural": "Ork units",
+        "adj": "Ork",
+        "count_word": "22",
+        "title": "Dawn of War 4 Ork Units — Full List & Roles (2026)",
+        "desc": "All 22 Ork units in Dawn of War 4: Boyz, Gretchin, Squighog Riders, Meganobz, Gorkanaut, Warbosses and more. Full list with types and roles.",
+        "h1": "Dawn of War 4 Ork Units",
+        "lede": "All 22 Ork squads, vehicles, psykers and bosses in Dawn of War 4 — the cheapest, fastest-expanding army in the game.",
+        "units": [
+            ("Gretchin", "Utility infantry", "Builds structures with a nearby Ork; mans structure weapons", ""),
+            ("Slugga Boyz", "Melee infantry", "Burna wargear option against massed units", ""),
+            ("Boyz with Choppas", "Melee infantry", "", ""),
+            ("Boyz with Shootas", "Ranged infantry", "", ""),
+            ("Beast Snagga Boyz", "Heavy infantry", "Tougher than standard infantry", ""),
+            ("Squighog Riders", "Cavalry", "Stikka spears; fast", ""),
+            ("Stormboyz", "Jump infantry", "Jetpacks", ""),
+            ("Flash Gitz", "Ranged infantry", "Snazzguns", ""),
+            ("Meganobz", "Elite infantry", "Kombi-Rokkits or Kombi-Skorchas", ""),
+            ("Bomb Squigs", "Explosive beasts", "", ""),
+            ("Mek", "Utility infantry", "Repairs vehicles and structures", ""),
+            ("Mek Guns", "Artillery", "", ""),
+            ("Deffkopta", "Flying vehicle", "", ""),
+            ("Deff Dread", "Walker", "", ""),
+            ("Gorkanaut", "Super-heavy walker", "Rokkit barrages", ""),
+            ("Battlewagon", "Heavy vehicle", "", ""),
+            ("Gun Wagons", "Vehicle", "", ""),
+            ("Beastboss Guzcutta", "Commander", "On foot", ""),
+            ("Beastboss on Squigosaur", "Commander", "Mounted; later mount for Guzcutta in the campaign", ""),
+            ("Warboss", "Commander", "", ""),
+            ("Wurrboy", "Psyker", "", ""),
+            ("Buzzsnap", "Psyker", "", ""),
+        ],
+        "mech_title": "How Orks play",
+        "mech": """<p>Orks are the mirror image of the Space Marines: the cheapest units and buildings in the game, and a win condition built on flooding the map. Their strength is board control; their weakness is per-unit quality.</p>
+<ul>
+<li><b>Waaagh! meter:</b> builds from killing enemies, capturing points and fighting. When filled it can be triggered for a global buff (attack speed, movement and damage) — the classic Ork all-in moment.</li>
+<li><b>Build anywhere:</b> Orks can throw up light structures and defences forward, without waiting for a base push.</li>
+<li><b>Gretchin:</b> the builders. A Gretchin needs a nearby Ork to keep working; Ork structures come with their own weapons.</li>
+<li><b>Random battlefield events:</b> drops, weapon spawns and temporary boss buffs add swing to Ork games.</li>
+</ul>""",
+        "extra_title": "Ork unit groups",
+        "extra": """<p>At the cheap end: Gretchin and the Boyz variants (Slugga, Choppa, Shoota) fill the field. Fast attack: Squighog Riders, Stormboyz and Deffkoptas. Heavy hitters: Meganobz, Flash Gitz, Deff Dread, Battlewagon and the super-heavy Gorkanaut. Commanders: Beastboss Guzcutta (on foot), Beastboss on Squigosaur, Warboss — plus the psykers Wurrboy and Buzzsnap.</p>""",
+        "faqs": [
+            ("How many Ork units are in Dawn of War 4?", "22 Ork units and commanders are confirmed by name, including the psykers Wurrboy and Buzzsnap. That makes the Orks the largest roster among the four launch armies."),
+            ("What is the Waaagh! mechanic?", "A meter that fills from combat, kills and captures. When full it can be triggered for a temporary global buff to Ork attack speed, movement speed and damage."),
+            ("Which Ork unit is best for beginners?", "Boyz with Choppas and Slugga Boyz are cheap and easy to replace. The Beastboss is the commander most openers build towards."),
+        ],
+    },
+    "necrons": {
+        "name": "Necrons",
+        "plural": "Necron units",
+        "adj": "Necron",
+        "count_word": "15",
+        "title": "Dawn of War 4 Necron Units — Full List & Costs (2026)",
+        "desc": "All 15 Necron units in Dawn of War 4 with Dominion costs: Warriors, Immortals, Scarabs, Deathmarks, Monolith, Void Dragon and more.",
+        "h1": "Dawn of War 4 Necron Units",
+        "lede": "All 15 Necron units and commanders in Dawn of War 4 — with the Dominion costs that have been published so far.",
+        "units": [
+            ("Canoptek Scarabs", "Light construct", "Effective in melee; very high mobility; low durability", "6"),
+            ("Necron Warriors", "All-purpose infantry", "Hard to remove once several squads are up", "12"),
+            ("Immortals", "All-purpose infantry", "", "20"),
+            ("Canoptek Spyder", "Utility construct", "Builds Tomb Pylons; repairs; spawns Scarabs", "25"),
+            ("Deathmarks", "Sniper infantry", "Snipers against commanders and elite infantry; can teleport", "30"),
+            ("Skorpekh Destroyers", "Melee infantry", "", "40"),
+            ("Triarch Stalker", "Walker", "", "45"),
+            ("Lychguards", "Elite infantry", "", "50"),
+            ("Canoptek Wraiths", "Melee construct", "Arrive later in a match", "55"),
+            ("Lokhust Heavy Destroyer", "Elite infantry", "Anti-tank variant", "60"),
+            ("Canoptek Doomstalker", "Anti-armour construct", "Doomsday Blasters", "110"),
+            ("Monolith", "Super-heavy construct", "Eternity Gate; Particle Whip", "120"),
+            ("C'tan Shard of the Void Dragon", "Flying monster", "", "150"),
+            ("Chronomancer", "Commander", "", "45"),
+            ("Skorpekh Lord", "Commander", "Leader unit", "60"),
+        ],
+        "mech_title": "How Necrons play",
+        "mech": """<p>Necrons are a slow, durable faction: their units are hard to shift once a position is set up, and they come back rather than staying dead.</p>
+<ul>
+<li><b>Energy matrix:</b> Necron structures must be built inside the energy matrix; it provides regeneration to nearby units and lets fallen units revive inside it.</li>
+<li><b>Dominion:</b> Necrons do not rely on standard supply points the way other factions do — their structures generate Dominion, the resource that pays for their units (see the cost column above).</li>
+<li><b>Tomb Pylons and repair loops:</b> Canoptek Spyders build Tomb Pylons, repair and spawn Scarabs, keeping the front alive.</li>
+<li><b>Teleportation:</b> Deathmarks can teleport, and the Monolith's Eternity Gate lets the slow army relocate.</li>
+</ul>""",
+        "extra_title": "Necron unit groups",
+        "extra": """<p>Core line: Necron Warriors and Immortals. Elite: Lychguards, Deathmarks, Skorpekh Destroyers. Heavy: Triarch Stalker, Lokhust Heavy Destroyer, Canoptek Doomstalker, Monolith. Constructs: Scarabs, Spyder, Wraiths. Monsters: C'tan Shard of the Void Dragon. Commanders: Chronomancer and Skorpekh Lord.</p>""",
+        "faqs": [
+            ("How many Necron units are in Dawn of War 4?", "15 Necron units and commanders are confirmed by name, each with a published Dominion cost."),
+            ("How much do Necrons cost?", "Published Dominion costs run from 6 (Canoptek Scarabs) up to 150 (C'tan Shard of the Void Dragon). The full table is above."),
+            ("What does the Monolith do?", "It is the Necrons' 120 Dominion super-heavy construct, carrying an Eternity Gate and the Particle Whip."),
+        ],
+    },
+    "adeptus-mechanicus": {
+        "name": "Adeptus Mechanicus",
+        "plural": "Adeptus Mechanicus units",
+        "adj": "Adeptus Mechanicus",
+        "count_word": "14",
+        "title": "Dawn of War 4 Adeptus Mechanicus Units — Full List (2026)",
+        "desc": "All 14 Adeptus Mechanicus units in Dawn of War 4: Skitarii, Kataphrons, Kastelan Robots, Onager Dunecrawler, Knight Castellan and more.",
+        "h1": "Dawn of War 4 Adeptus Mechanicus Units",
+        "lede": "All 14 Adeptus Mechanicus units and commanders in Dawn of War 4 — the node-network army that fights with long-range firepower and big walkers.",
+        "units": [
+            ("Skitarii Rangers", "Infantry", "Ranged firepower", ""),
+            ("Skitarii Vanguard", "Infantry", "", ""),
+            ("Ruststalkers", "Melee infantry", "Sicarian Ruststalkers; melee unit that lures enemies in", ""),
+            ("Corpuscarii Electro-Priests", "Infantry", "", ""),
+            ("Tech-Priest", "Commander", "", ""),
+            ("Datasmith", "Utility", "Changes Kastelan programming mid-battle", ""),
+            ("Kastelan Robots", "Walker", "", ""),
+            ("Kataphron Breacher", "Heavy infantry", "", ""),
+            ("Kataphron Destroyer", "Heavy infantry", "Plasma or grav-cannons", ""),
+            ("Ironstrider Ballistarius", "Walker", "Quick, nimble", ""),
+            ("Onager Dunecrawler", "Walker", "Heavy", ""),
+            ("Skorpius Disintegrator", "Vehicle", "Long range", ""),
+            ("Knight Castellan", "Knight", "House Raven; arrives by Drop Keep", ""),
+            ("Skitarii Marshal", "Commander", "", ""),
+        ],
+        "mech_title": "How Adeptus Mechanicus play",
+        "mech": """<p>The Adeptus Mechanicus fight through a web of connected nodes: buildings and units benefit from Noospheric buffs when they are linked, and its firepower is long range.</p>
+<ul>
+<li><b>Noosphere network:</b> a linked network of nodes buffs your army — build the network early and keep it connected.</li>
+<li><b>Doctrine and robots:</b> Tech-Priests and Datasmiths manage the machines; the Datasmith changes Kastelan programming mid-battle.</li>
+<li><b>House Raven:</b> the Knight Castellan arrives by Drop Keep, giving the faction a titan-scale finisher.</li>
+<li><b>Long-range fire:</b> Skorpius Disintegrator and Onager Dunecrawler are the heavy shooters backing the Skitarii screen.</li>
+</ul>""",
+        "extra_title": "AdMech unit groups",
+        "extra": """<p>Line infantry: Skitarii Rangers, Skitarii Vanguard, Corpuscarii Electro-Priests and Kataphrons. Melee: Ruststalkers and the Knight Castellan's support crews. Walkers: Ironstrider Ballistarius, Onager Dunecrawler, Kastelan Robots. Commanders: Tech-Priest and Skitarii Marshal.</p>""",
+        "faqs": [
+            ("How many Adeptus Mechanicus units are in Dawn of War 4?", "14 Adeptus Mechanicus units and commanders are confirmed by name."),
+            ("What is the Noosphere network?", "A system of linked nodes that grants buffs to the faction's units and structures. Building it early is the core of most AdMech openers."),
+            ("Who is the Knight Castellan?", "A House Raven knight that arrives by Drop Keep — the largest single unit available to the faction."),
+        ],
+    },
+}
+
+UNIT_ORDER = ["space-marines", "orks", "necrons", "adeptus-mechanicus"]
+
+# ---------------------------------------------------------------------------
+# HTML helpers
+# ---------------------------------------------------------------------------
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+def table_rows(units, with_cost=True, show_faction=False, faction_name=""):
+    out = []
+    for (name, typ, note, cost) in units:
+        fattr = ' data-f="%s"' % esc(faction_name) if show_faction else ""
+        out.append(
+            '        <tr%s><td class="u">%s</td>%s<td class="ctr">%s</td><td>%s</td>' % (
+                fattr,
+                esc(name),
+                ('<td class="ctr">%s</td>' % esc(faction_name)) if show_faction else "",
+                esc(typ),
+                esc(note),
+            )
+            + ('<td class="ctr">%s</td>' % esc(cost) if with_cost else "")
+            + "</tr>"
+        )
+    return "\n".join(out)
+
+
+def page(title, desc, canonical, body, css_extra=""):
+    return """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="ga4-id" content="G-EH47XBJ3GL">
+<title>%s</title>
+<meta name="description" content="%s">
+<link rel="canonical" href="%s">
+<style>
+%s
+%s
+</style>
+</head>
+<body>
+
+%s
+
+<main class="wrap">
+
+%s
+
+</main>
+
+%s
+
+<script src="/cookie-consent.js" defer></script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "77e2b0d5337241bfb50f466ede884472"}'></script>
+</body>
+</html>
+""" % (esc(title), esc(desc), esc(canonical), CSS, css_extra, NAV, body, FOOTER)
+
+
+# ---------------------------------------------------------------------------
+# HOME
+# ---------------------------------------------------------------------------
+all_rows = []
+for key in UNIT_ORDER:
+    f = FACTIONS[key]
+    for (name, typ, note, cost) in f["units"]:
+        all_rows.append(
+            '        <tr data-f="%s" data-k="%s"><td class="u">%s</td><td class="ctr">%s</td><td class="ctr">%s</td><td>%s</td><td class="ctr">%s</td></tr>'
+            % (esc(f["name"]), esc((name + " " + typ + " " + note).lower()), esc(name), esc(f["name"]), esc(typ), esc(note), esc(cost) if cost else "—")
+        )
+all_rows = "\n".join(all_rows)
+
+total_units = sum(len(FACTIONS[k]["units"]) for k in UNIT_ORDER)
+
+home = """
+  <h1>Dawn of War 4 Units</h1>
+  <p class="lede">The full Dawn of War 4 unit roster: 70 squads, vehicles, walkers, constructs and commanders across the four launch armies. Filter by faction or search below.</p>
+
+  <div class="fresh">
+    <div><b>Data checked 18 December 2026.</b> Compiled from KING Art's faction deep dives and Steam announcements, Wargamer's roster, GameWatcher unit pages and MGN's unit list. Balances change with patches — verify before acting.</div>
+  </div>
+  <div style="background:#fff;border:1px solid #e2e2dc;border-left:3px solid #c8402e;border-radius:9px;padding:12px 14px;margin-top:10px;font-size:14px;color:#5f5e5a"><b style="color:#1a1a1a">Patch 2 (17 Dec 2026):</b> balance changes focused on the Orks and Walker units, plus gameplay and stability fixes, quality-of-life improvements, and 100+ new Space Marine decals in the editor. Individual unit notes here were compiled before Patch 2 — verify before acting.</div>
+
+  <div class="stats">
+    <div class="stat"><b>4</b><span>launch armies: Space Marines, Orks, Necrons, Adeptus Mechanicus</span></div>
+    <div class="stat"><b>70</b><span>combat units &amp; commanders named on this page</span></div>
+    <div class="stat"><b>100+</b><span>total units and buildings (KING Art's official figure)</span></div>
+    <div class="stat"><b>Dec 3, 2026</b><span>release date (PC)</span></div>
+  </div>
+
+  <section id="roster">
+    <h2>How many units are in Dawn of War 4?</h2>
+    <p>KING Art's official figure is <b>more than 100 distinct units and buildings</b> across the four launch armies, plus per-squad wargear loadouts. This page lists the <b>70 combat units and commanders</b> that have been confirmed by name — the rest of the 100+ are structures and unlisted defences.</p>
+    <p>Browse by faction: <a href="/space-marines/">Space Marines (19)</a> · <a href="/orks/">Orks (22)</a> · <a href="/necrons/">Necrons (15)</a> · <a href="/adeptus-mechanicus/">Adeptus Mechanicus (14)</a>. For opener advice see the <a href="/build-order/">Dawn of War 4 build order</a> page, and for what changed since launch the <a href="/patch-notes/">patch notes &amp; development updates</a>.</p>
+
+    <h2>Dawn of War 4 unit roster</h2>
+    <div class="tool">
+      <div class="chips" id="chips">
+        <button data-f="" class="on" type="button">All factions (70)</button>
+        <button data-f="Space Marines" type="button">Space Marines (19)</button>
+        <button data-f="Orks" type="button">Orks (22)</button>
+        <button data-f="Necrons" type="button">Necrons (15)</button>
+        <button data-f="Adeptus Mechanicus" type="button">Adeptus Mechanicus (14)</button>
+      </div>
+      <input id="q" type="search" placeholder="Search a unit, e.g. Gorkanaut, Scarabs, Dreadnought…" aria-label="Search units">
+      <div class="count" id="count">Showing 70 of 70 units</div>
+    </div>
+    <table>
+      <thead><tr><th>Unit</th><th>Faction</th><th>Type</th><th>Role &amp; notes</th><th>Dominion (Necrons)</th></tr></thead>
+      <tbody id="tb">
+""" + all_rows + """
+      </tbody>
+    </table>
+    <p>Dominion costs are shown only for Necrons, the one faction whose unit costs have been published. No faction-wide numeric stat sheet has been released for the other three armies.</p>
+  </section>
+
+  <section>
+    <h2>Unit types in Dawn of War 4</h2>
+    <ul>
+      <li><b>Infantry</b> — line squads (Intercessors, Necron Warriors, Skitarii), plus dedicated melee, sniper, jump and elite variants.</li>
+      <li><b>Walkers and vehicles</b> — Invictor Warsuit, Redemptor Dreadnought, Deff Dread, Gorkanaut, Onager Dunecrawler, Monolith and others.</li>
+      <li><b>Constructs</b> — Necron Canoptek machines and super-heavy constructs.</li>
+      <li><b>Commanders</b> — leaders and heroes such as Phobos Captain, Warboss, Chronomancer, Skorpekh Lord and Tech-Priest.</li>
+      <li><b>Reserves entries</b> — Space Marine Drop Pod; arrives from orbit with reserves.</li>
+      <li><b>Monsters</b> — C'tan Shard of the Void Dragon, a flying monster.</li>
+    </ul>
+  </section>
+
+  <section id="stats">
+    <h2>Dawn of War 4 unit stats and how units are grouped</h2>
+    <p>If you are comparing units, the details that are actually public fall into three buckets:</p>
+    <ul>
+      <li><b>Costs</b> — Necron Dominion costs are published and listed in the roster above. For the other three factions no complete cost sheet has been released, so we don't print numbers we can't source.</li>
+      <li><b>Roles</b> — every unit above has its type (infantry, walker/vehicle, construct, commander, monster, reserves) and role notes from KING Art's faction deep dives and Steam announcements.</li>
+      <li><b>HP / DPS</b> — no official stat sheet was published ahead of launch; in-game tooltips and community databases are where to check per-patch numbers. Our <a href="/patch-notes/">patch notes</a> page logs what changed in Patch 1 and Patch 2.</li>
+    </ul>
+    <p><b>Grouping units:</b> in-game you can select several squads and assign them to a control group (check your key bindings). On this site, units are grouped two ways — by faction (<a href="/space-marines/">Space Marines</a>, <a href="/orks/">Orks</a>, <a href="/necrons/">Necrons</a>, <a href="/adeptus-mechanicus/">Adeptus Mechanicus</a>) and by type (infantry, walkers &amp; vehicles, constructs, commanders, monsters, reserves). Use the faction buttons and search above to filter the roster.</p>
+  </section>
+
+  <section>
+    <h2>Faction guides</h2>
+    <div class="cards">
+      <a class="card" href="/space-marines/"><b>Space Marines units</b><span>19 units · elite, shields, orbital reserves</span></a>
+      <a class="card" href="/orks/"><b>Ork units</b><span>22 units · cheapest army, Waaagh! meter</span></a>
+      <a class="card" href="/necrons/"><b>Necron units</b><span>15 units · Dominion costs, energy matrix</span></a>
+      <a class="card" href="/adeptus-mechanicus/"><b>Adeptus Mechanicus units</b><span>14 units · Noosphere network, knights</span></a>
+      <a class="card" href="/build-order/"><b>Dawn of War 4 build orders</b><span>Common openers for all four factions</span></a>
+      <a class="card" href="/patch-notes/"><b>Patch notes &amp; dev updates</b><span>Patch 1, Patch 2 and the 18 Dec development update</span></a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Common questions</h2>
+    <div class="faq">
+      <h3>How many units are in Dawn of War 4?</h3>
+      <p>More than 100 units and buildings in total across four armies (KING Art's official figure). 70 combat units and commanders are confirmed by name and listed above.</p>
+    </div>
+    <div class="faq">
+      <h3>Which faction has the most units?</h3>
+      <p>The Orks, with 22 confirmed units and commanders. Space Marines have 19, Necrons 15 and Adeptus Mechanicus 14.</p>
+    </div>
+    <div class="faq">
+      <h3>What are the four launch factions?</h3>
+      <p>Space Marines (Blood Ravens and Dark Angels chapters), Orks, Necrons and Adeptus Mechanicus.</p>
+    </div>
+    <div class="faq">
+      <h3>Are the unit stats in the game final?</h3>
+      <p>No master stat sheet was published ahead of launch, so numbers here are those confirmed from public sources. Treat them as partial and expect patch changes.</p>
+    </div>
+    <div class="faq">
+      <h3>What unit stats are published for Dawn of War 4?</h3>
+      <p>Necron Dominion costs are the main numeric costs that have been published — see <a href="/necrons/">the Necron unit list</a>. HP and DPS numbers are not in an official stat sheet; check in-game tooltips and <a href="/patch-notes/">patch notes</a>. The <a href="/orks/">Ork</a>, <a href="/space-marines/">Space Marine</a> and <a href="/adeptus-mechanicus/">Adeptus Mechanicus</a> pages cover roles and unit types.</p>
+    </div>
+    <div class="faq">
+      <h3>How do you group units in Dawn of War 4?</h3>
+      <p>You can multi-select squads and assign them to control groups in-game. On this site the roster can be filtered by faction, and units are grouped by type — infantry, walkers and vehicles, constructs, commanders, monsters and reserves. See the <a href="/build-order/">build order</a> page for which units common openers build toward.</p>
+    </div>
+  </section>
+"""
+
+home_js = """<script>
+(function(){
+  var chips = document.getElementById('chips');
+  var q = document.getElementById('q');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#tb tr'));
+  var count = document.getElementById('count');
+  var active = '';
+  function apply(){
+    var term = (q.value || '').toLowerCase().trim();
+    var shown = 0;
+    rows.forEach(function(r){
+      var okf = !active || r.getAttribute('data-f') === active;
+      var okq = !term || r.getAttribute('data-k').indexOf(term) > -1;
+      var ok = okf && okq;
+      r.classList.toggle('hide', !ok);
+      if(ok) shown++;
+    });
+    count.textContent = 'Showing ' + shown + ' of ' + rows.length + ' units';
+  }
+  chips.addEventListener('click', function(e){
+    if(e.target.tagName !== 'BUTTON') return;
+    Array.prototype.forEach.call(chips.querySelectorAll('button'), function(b){ b.classList.remove('on'); });
+    e.target.classList.add('on');
+    active = e.target.getAttribute('data-f');
+    apply();
+  });
+  q.addEventListener('input', apply);
+})();
+</script>"""
+
+home_html = page(
+    "Dawn of War 4 Units — Full Roster, Stats & Types (2026)",
+    "Every Dawn of War 4 unit by faction: Space Marines, Orks, Necrons and Adeptus Mechanicus. Filterable roster with unit types, roles and confirmed stats.",
+    BASE + "/",
+    home + home_js,
+)
+home_html = home_html.replace(
+    '<link rel="canonical"',
+    '<meta name="google-site-verification" content="LRTWnyP-r-KyPCvdI5odzV0N4TjOH0VV7CWzH84ohv0" />\n<link rel="canonical"',
+    1,
+)
+
+with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
+    f.write(home_html)
+
+# ---------------------------------------------------------------------------
+# FACTION PAGES
+# ---------------------------------------------------------------------------
+for key in UNIT_ORDER:
+    fc = FACTIONS[key]
+    units = fc["units"]
+    rows = table_rows(units, with_cost=(key == "necrons"), show_faction=False)
+
+    faq_html = "\n".join(
+        '<div class="faq"><h3>%s</h3><p>%s</p></div>' % (esc(q), esc(a))
+        for (q, a) in fc["faqs"]
+    )
+
+    cost_col = "<th>Dominion cost</th>" if key == "necrons" else ""
+    table_html = '<table>\n      <thead><tr><th>Unit</th><th>Type</th><th>Role &amp; notes</th>%s</tr></thead>\n      <tbody>\n%s\n      </tbody>\n    </table>' % (cost_col, rows)
+
+    other_cards = []
+    for k2 in UNIT_ORDER:
+        if k2 == key:
+            continue
+        other_cards.append('<a class="card" href="/%s/"><b>%s units</b><span>%s units</span></a>' % (k2, esc(FACTIONS[k2]["name"]), esc(FACTIONS[k2]["count_word"])))
+    other_cards.append('<a class="card" href="/"><b>All Dawn of War 4 units</b><span>Full 70-unit roster</span></a>')
+    other_cards.append('<a class="card" href="/build-order/"><b>Build orders</b><span>Openers for all four factions</span></a>')
+
+    body = """
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Dawn of War 4 units</a> / %s</nav>
+  <h1>%s</h1>
+  <p class="lede">%s</p>
+
+  <div class="fresh">
+    <div><b>Data checked 18 December 2026.</b> Compiled from KING Art's faction deep dives, Wargamer's roster, GameWatcher unit pages and MGN's unit list. Balances change with patches.</div>
+  </div>
+
+  <section>
+    <h2>%s units (%s)</h2>
+    %s
+  </section>
+
+  <section>
+    <h2>%s</h2>
+    %s
+  </section>
+
+  <section>
+    <h2>%s</h2>
+    %s
+  </section>
+
+  <section>
+    <h2>Other factions</h2>
+    <div class="cards">
+      %s
+    </div>
+  </section>
+
+  <section>
+    <h2>%s FAQ</h2>
+    %s
+  </section>
+""" % (
+        esc(fc["plural"]),
+        esc(fc["h1"]),
+        esc(fc["lede"]),
+        esc(fc["name"]),
+        esc(fc["count_word"]),
+        table_html,
+        esc(fc["mech_title"]),
+        fc["mech"],
+        esc(fc["extra_title"]),
+        fc["extra"],
+        "\n      ".join(other_cards),
+        esc(fc["name"]),
+        faq_html,
+    )
+
+    out = page(fc["title"], fc["desc"], "%s/%s/" % (BASE, key), body)
+    d = os.path.join(ROOT, key)
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+        f.write(out)
+
+# ---------------------------------------------------------------------------
+# BUILD ORDER PAGE
+# ---------------------------------------------------------------------------
+build = """
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Dawn of War 4 units</a> / Build order</nav>
+  <h1>Dawn of War 4 Build Order</h1>
+  <p class="lede">Common Dawn of War 4 openers for all four factions — what each one is for, and which units it builds around.</p>
+
+  <div class="fresh">
+    <div><b>Data checked 18 December 2026.</b> Opener descriptions summarised from the community build orders published on DoW4Builds. Build orders go out of date with patches.</div>
+  </div>
+  <div style="background:#fff;border:1px solid #e2e2dc;border-left:3px solid #c8402e;border-radius:9px;padding:12px 14px;margin-top:10px;font-size:14px;color:#5f5e5a"><b style="color:#1a1a1a">Patch 2 (17 Dec 2026):</b> balance changes focused on the Orks and Walker units, plus gameplay and stability fixes, quality-of-life improvements, and 100+ new Space Marine decals in the editor. Individual unit notes here were compiled before Patch 2 — verify before acting.</div>
+
+  <section>
+    <h2>What a build order is in Dawn of War 4</h2>
+    <p>A build order is the fixed opening few minutes of a match: which structure goes down first, which squads follow, and when the commander arrives. In Dawn of War 4 it covers the first one to two minutes — before the game becomes reactive — and is usually labelled <b>economic</b>, <b>timing attack</b>, <b>tech</b> or <b>all-in</b>.</p>
+  </section>
+
+  <section>
+    <h2>Common openers by faction</h2>
+    <table>
+      <thead><tr><th>Faction</th><th>Opener</th><th>Style</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td class="u">Space Marines</td><td>Barracks First into Captain</td><td class="ctr">Economic</td><td>Chapel Barracks first, then three infantry squads, then the Captain.</td></tr>
+        <tr><td class="u">Space Marines</td><td>Early Barracks Infantry Push</td><td class="ctr">Timing</td><td>Three squads on one objective early; Assault Intercessors break up the fight. Best on small maps.</td></tr>
+        <tr><td class="u">Space Marines</td><td>Outrider All-In</td><td class="ctr">All-in</td><td>Outriders plus Chaplain — a gamble opener.</td></tr>
+        <tr><td class="u">Orks</td><td>Boyz into Early Beastboss</td><td class="ctr">Economic</td><td>Gets Boyz on the map fast, trades for Waaagh!, then brings in the Beastboss.</td></tr>
+        <tr><td class="u">Orks</td><td>Doom Snagga</td><td class="ctr">Timing</td><td>A rush and pressure opener built around Beast Snaggas.</td></tr>
+        <tr><td class="u">Necrons</td><td>Fast Tomb Citadel II into Skorpekh Lord</td><td class="ctr">Tech</td><td>Rush the second Citadel tier; a commander by about the one-minute mark, done around 2:00 for roughly 170 Dominion.</td></tr>
+        <tr><td class="u">Necrons</td><td>Convergence Economy into Skorpekh Lord or Citadel II</td><td class="ctr">Economic</td><td>Beginner-friendly: drop cheap Convergences of Dominion first, then tech.</td></tr>
+        <tr><td class="u">Adeptus Mechanicus</td><td>Noosphere Opener into Kataphron Destroyers</td><td class="ctr">Economic</td><td>Build the Noosphere network early, then Kataphron Destroyers as the first heavy unit (about 65 Power).</td></tr>
+        <tr><td class="u">Adeptus Mechanicus</td><td>Vanguard Swarm into Ruststalkers</td><td class="ctr">Timing</td><td>Five Skitarii Vanguard squads take the map while Ruststalkers soak melee.</td></tr>
+      </tbody>
+    </table>
+    <p>These are the shapes, not the full step lists: timings and exact order change with each patch. The source site below keeps the detailed versions.</p>
+  </section>
+
+  <section>
+    <h2>How to pick an opener</h2>
+    <ul>
+      <li><b>Economic</b> — safest default: more income, later army. Good if you expect a long game.</li>
+      <li><b>Timing attack</b> — hits before the opponent's tech does. Needs the map and the matchup to cooperate.</li>
+      <li><b>Tech</b> — rushes a tier or a specific unit; the fastest way to a commander or a big walker.</li>
+      <li><b>All-in</b> — one shot. If it fails you are behind; use sparingly.</li>
+    </ul>
+    <p>For a first look at the unit each opener builds towards, see the <a href="/">full Dawn of War 4 unit roster</a>.</p>
+  </section>
+
+  <section>
+    <h2>Where to find the detailed build orders</h2>
+    <p>The community collection at <a href="https://dow4builds.win/" rel="nofollow noopener" target="_blank">DoW4Builds</a> lists 17 build orders with full steps, contributor names and ratings, sorted by faction. It is the most complete source we found; the openers above are summarised from it.</p>
+  </section>
+"""
+
+build_html = page(
+    "Dawn of War 4 Build Order — Openers for All 4 Factions",
+    "Dawn of War 4 build orders by faction: Space Marines, Orks, Necrons and Adeptus Mechanicus openers with style and what each one does. Updated December 2026.",
+    BASE + "/build-order/",
+    build,
+)
+d = os.path.join(ROOT, "build-order")
+os.makedirs(d, exist_ok=True)
+with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+    f.write(build_html)
+
+
+patch = """
+  <h1>Dawn of War 4 Patch Notes &amp; Development Updates</h1>
+  <p class="lede">Every official balance pass and development update since launch, in one place: Patch 1 (10 December 2026), Patch 2 (17 December 2026) and the development update that followed on 18 December.</p>
+
+  <div class="fresh"><div><b>Latest: Patch 2 (17 Dec 2026).</b> Balance work focused on the Orks and Walker units, plus gameplay and stability fixes, quality-of-life improvements and 100+ new Space Marine decals for the Painter. A development update on 18 December set out what comes next.</div></div>
+
+  <section>
+    <h2>Patch index</h2>
+    <table>
+      <thead><tr><th>Date</th><th>Update</th><th>What changed (official summary)</th></tr></thead>
+      <tbody>
+        <tr><td>10 Dec 2026</td><td><b>Patch 1</b></td><td>First major patch: input responsiveness across all modes (input and unit selection, cursor-lock fix, build-menu hotkeys, numpad modifiers); faster matchmaking (wider search band, faster widening in the first three minutes, matchmaking timer, saved preferences); Multiplayer and Last Stand balance; fixes and quality-of-life changes.</td></tr>
+        <tr><td>17 Dec 2026</td><td><b>Patch 2</b></td><td>Balance changes focused on the Orks and Walker units; gameplay and stability fixes; quality-of-life improvements; Painter expanded with 100+ new Space Marine decals.</td></tr>
+        <tr><td>18 Dec 2026</td><td><b>Development Update</b></td><td>Post-launch priorities: performance optimisation, stability, battlefield responsiveness, unit behaviour, gameplay balancing and fair play in online matches — with a look ahead to 2027.</td></tr>
+      </tbody>
+    </table>
+    <p>Official notes: <a href="https://store.steampowered.com/news/app/2272360" rel="nofollow noopener" target="_blank">Dawn of War IV news on Steam</a>. This page is an unofficial summary.</p>
+  </section>
+
+  <section>
+    <h2>Patch 2 in detail — Orks, Walkers and the Painter</h2>
+    <ul>
+      <li><b>Balance:</b> the Ork roster and Walker units are the focus of the changes.</li>
+      <li><b>Painter:</b> over 100 new Space Marine decals, including emblems from chapters tied to the upcoming Astartes II animation — Retributors, Blood Angels, Scythes of the Emperor, Sons of Medusa and Mortifactors — plus Carcharodons, Raptors, Flesh Tearers, Black Dragons and Iron Snakes.</li>
+      <li><b>Stability and QoL:</b> gameplay and stability fixes plus a range of quality-of-life improvements.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Patch 1 in detail — input, matchmaking, balance</h2>
+    <ul>
+      <li><b>Input responsiveness:</b> improved input and unit selection to reduce input delay in all modes, including multiplayer and co-op; fixed mouse cursor locking in fullscreen; fixed build-menu hotkeys and numpad modifiers with control groups.</li>
+      <li><b>Matchmaking:</b> shorter searches for players in a similar rating band — wider starting tolerance, faster widening in the first three minutes, a matchmaking timer and saved preferences.</li>
+      <li><b>Balance and fixes:</b> Multiplayer and Last Stand balancing, bug fixes and quality-of-life changes.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Development Update — what's next</h2>
+    <p>The 18 December update names the team's ongoing priorities: further performance optimisation and loading times, stability, battlefield responsiveness, unit behaviour, gameplay balancing and fair play in online matches. It also looks ahead to how the war will expand in 2027; details of that are not announced yet.</p>
+  </section>
+
+  <section>
+    <h2>What this means for the unit pages</h2>
+    <p>The unit lists on this site were compiled from launch-window sources (data checked 18 December 2026) and do not fully reflect every Patch 1 or Patch 2 change. Treat the <a href="/">unit pages</a> and <a href="/build-order/">build order</a> notes as an overview, and check the official patch notes before acting on a specific number.</p>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <div class="faq"><h3>What is the latest Dawn of War 4 patch?</h3><p>Patch 2, released 17 December 2026. It focuses on Orks and Walker balance, with fixes, quality-of-life changes and 100+ new Space Marine decals for the Painter. A development update followed on 18 December.</p></div>
+    <div class="faq"><h3>Where are the official patch notes?</h3><p>On the game's Steam news hub: <a href="https://store.steampowered.com/news/app/2272360" rel="nofollow noopener" target="_blank">store.steampowered.com/news/app/2272360</a>. This page is a fan summary.</p></div>
+    <div class="faq"><h3>Did Patch 2 change the Orks?</h3><p>Yes — Orks and Walker units were the focus of Patch 2's balance changes.</p></div>
+    <div class="faq"><h3>What are the new Painter decals?</h3><p>100+ Space Marine decals, including Retributors, Blood Angels, Scythes of the Emperor, Sons of Medusa and Mortifactors (Astartes II chapters), plus Carcharodons, Raptors, Flesh Tearers, Black Dragons and Iron Snakes.</p></div>
+  </section>
+"""
+
+patch_html = page(
+    "Dawn of War 4 Patch Notes — Patch 1, Patch 2 & Dev Update",
+    "Dawn of War 4 patch notes in one place: Patch 1 (10 Dec), Patch 2 (17 Dec) and the 18 Dec dev update — Ork/Walker balance, input fixes, matchmaking, decals.",
+    BASE + "/patch-notes/",
+    patch,
+)
+_d = os.path.join(ROOT, "patch-notes")
+os.makedirs(_d, exist_ok=True)
+with open(os.path.join(_d, "index.html"), "w", encoding="utf-8") as _f:
+    _f.write(patch_html)
+
+# ---------------------------------------------------------------------------
+# LEGAL PAGES: about / contact / privacy-policy
+# ---------------------------------------------------------------------------
+LEGAL_CSS = """
+.legal h2{font-size:19px;margin:28px 0 8px}
+.legal p,.legal li{font-size:15.5px}
+.legal ul{padding-left:20px;margin-bottom:12px;color:var(--muted)}
+.legal .updated{font-size:13px;color:var(--muted);margin-bottom:18px}
+.legal .box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:16px 0}
+.legal-links a{color:var(--accent);text-decoration:none}
+"""
+
+_L_EMAIL = "a395632882@gmail.com"
+_L_UPD = "18 December 2026"
+
+_about = """  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Dawn of War 4 units</a> / About</nav>
+  <h1>About Dawn of War 4 Units</h1>
+  <p class="updated">Last updated: """ + _L_UPD + """</p>
+  <p><b>Dawn of War 4 Units</b> is an unofficial fan-made unit database for <b>Warhammer 40,000: Dawn of War IV</b> (PC, released 3 December 2026 by KING Art and Deep Silver). Use it to see the full roster for every launch faction and filter it by unit type and role.</p>
+  <h2>What is on the site</h2>
+  <ul>
+    <li>The 70 combat units and commanders confirmed by name across the four launch armies: Space Marines, Orks, Necrons and Adeptus Mechanicus.</li>
+    <li>Four faction pages with dedicated rosters, and faction mechanics as described by the developer.</li>
+    <li>A build-order page summarising the common openers published by the community on DoW4Builds.</li>
+  </ul>
+  <h2>Where the data comes from</h2>
+  <p>Unit names, roles and notes are compiled from KING Art's faction deep dives and Steam announcements, Wargamer's unit roster, GameWatcher's unit pages and MGN's units list. Only numbers that appear in those public sources (for example Necron Dominion costs) are shown. No official master stat sheet existed at launch, so the site does not estimate or invent stats. Data was last checked 18 December 2026.</p>
+  <h2>Who runs this site</h2>
+  <p>This is an independent fan project. It is <b>not affiliated with, sponsored by or endorsed by</b> KING Art, Deep Silver, Games Workshop, Sega or any of their partners. Warhammer 40,000, Dawn of War and all related names are trademarks of their respective owners. See the <a href="/privacy-policy/">Privacy Policy</a> or <a href="/contact/">contact us</a>.</p>
+"""
+
+_contact = """  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Dawn of War 4 units</a> / Contact</nav>
+  <h1>Contact</h1>
+  <p class="updated">Last updated: """ + _L_UPD + """</p>
+  <p>Email is the best way to reach the site:</p>
+  <div class="box"><b>Email:</b> <a href="mailto:""" + _L_EMAIL + """">""" + _L_EMAIL + """</a></div>
+  <h2>Corrections</h2>
+  <p>If a unit, type, role or Dominion cost is wrong or missing, send the page URL, what should change, and a public source. Corrections with a source are handled first.</p>
+  <h2>Copyright and removal requests</h2>
+  <p>If you own content that appears on this page and want it changed or removed, email the address above with the URL and a short description. Valid requests are handled promptly.</p>
+  <h2>Game support</h2>
+  <p>This is a fan site and cannot help with purchases, refunds, bugs or account problems. For those, use KING Art's or Steam's official support channels.</p>
+  <p>See also: <a href="/about/">About</a> · <a href="/privacy-policy/">Privacy Policy</a></p>
+"""
+
+_privacy = """  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Dawn of War 4 units</a> / Privacy Policy</nav>
+  <h1>Privacy Policy</h1>
+  <p class="updated">Last updated: """ + _L_UPD + """</p>
+  <p>This Privacy Policy explains how information is handled when you use Dawn of War 4 Units at <a href=\"""" + BASE + """/\">""" + BASE.replace("https://", "") + """</a> (the "Site"). By using the Site you agree to this policy.</p>
+  <h2>1. What we collect</h2>
+  <p><b>We do not require an account and do not ask for your name or email address.</b> The faction filter and search run entirely in your browser; what you type is not sent to us or stored by us.</p>
+  <p>Our hosting provider (Cloudflare) processes standard technical data such as IP address, browser user agent, requested URL and timestamp in server logs for security, abuse prevention and aggregate traffic measurement.</p>
+  <h2>2. Cookies</h2>
+  <p>We do not set first-party cookies for accounts, analytics or tracking. Cloudflare may set strictly necessary security cookies to keep the Site safe.</p>
+  <p>We also use Cloudflare Web Analytics, a cookieless measurement service that does not set cookies or collect personal identifiers; it reports aggregate visits, page views and performance.</p>
+  <h2>3. Advertising (Google AdSense and partners)</h2>
+  <p>The Site is free to use and may be supported by advertising. Third-party vendors, including <b>Google</b>, use cookies to serve ads based on a user's prior visits to this website or other websites.</p>
+  <ul>
+    <li>Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to this Site and/or other sites on the Internet.</li>
+    <li>You may opt out of personalised advertising by visiting <a href="https://www.google.com/settings/ads" rel="nofollow noopener" target="_blank">Google Ads Settings</a>.</li>
+    <li>You can also opt out of some third-party vendors' use of cookies for personalised advertising at <a href="https://www.aboutads.info/choices/" rel="nofollow noopener" target="_blank">aboutads.info</a> or <a href="https://www.youronlinechoices.eu/" rel="nofollow noopener" target="_blank">youronlinechoices.eu</a> (EEA).</li>
+    <li>Where required by law (EEA/UK), a consent prompt is shown before non-essential cookies are used; you can change your choice at any time.</li>
+  </ul>
+  <h2>4. Links to other sites</h2>
+  <p>The Site links to Steam, community sites and other third parties. We are not responsible for their content or privacy practices; their own policies apply.</p>
+  <h2>5. Your rights</h2>
+  <p>Depending on where you live, you may have rights to access, correct or delete personal data held about you (for example under GDPR or the CCPA). We do not sell personal information. We hold no accounts or profiles; to make a request email <a href="mailto:""" + _L_EMAIL + """">""" + _L_EMAIL + """</a>.</p>
+  <h2>6. Children</h2>
+  <p>The Site is a general-audience information resource and is not directed at children under 13 (or under 16 in the EEA/UK). We do not knowingly collect personal information from children.</p>
+  <h2>7. Changes to this policy</h2>
+  <p>We may update this policy; the "Last updated" date will change and the revised version takes effect when posted.</p>
+  <h2>8. Contact</h2>
+  <p>Questions about this policy: <a href="mailto:""" + _L_EMAIL + """">""" + _L_EMAIL + """</a>. See also <a href="/about/">About</a> and <a href="/contact/">Contact</a>.</p>
+"""
+
+_terms = """<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Dawn of War 4 units</a> / Terms</nav>
+  <h1>Terms of Use</h1>
+  <p class="updated">Last updated: 17 December 2026</p>
+  <h2>1. Acceptance</h2>
+  <p>By using Dawn of War 4 Units (the "Site") you agree to these Terms. If you do not agree, do not use the Site.</p>
+  <h2>2. Independent fan site</h2>
+  <p>The Site is an unofficial, fan-made unit database for Warhammer 40,000: Dawn of War IV. It is not affiliated with, sponsored by or endorsed by KING Art, Deep Silver, Games Workshop, Sega or their partners. Warhammer 40,000, Dawn of War and related names are trademarks of their respective owners.</p>
+  <h2>3. Information only, no warranty</h2>
+  <p>Unit names, roles, costs and notes are compiled from public sources and reflect the date shown on each page. The game changes with patches, and no official master stat sheet exists. The Site is provided "as is" without warranties of any kind. Verify in-game before making decisions.</p>
+  <h2>4. Acceptable use</h2>
+  <ul>
+    <li>You may use the Site for personal reference and link to its pages.</li>
+    <li>You may not scrape it at scale, overload it, or attempt to disrupt it.</li>
+    <li>You may not present the Site as an official KING Art or Steam resource.</li>
+  </ul>
+  <h2>5. Third-party links and advertising</h2>
+  <p>The Site links to third-party sites and may display third-party advertising. We are not responsible for third-party content or privacy practices. See the <a href="/privacy-policy/">Privacy Policy</a>.</p>
+  <h2>6. Intellectual property</h2>
+  <p>The Site design, layout and original text belong to the site operator. Third-party names, marks and images remain the property of their owners. You may quote short excerpts with a link back.</p>
+  <h2>7. Limitation of liability</h2>
+  <p>To the fullest extent permitted by law, the site operator is not liable for any loss or damage arising from use of, or reliance on, the Site.</p>
+  <h2>8. Changes</h2>
+  <p>We may update these Terms; the "Last updated" date will change and the revised version takes effect when posted.</p>
+  <h2>9. Contact</h2>
+  <p>Questions about these Terms: <a href="mailto:a395632882@gmail.com">a395632882@gmail.com</a>. See also <a href="/about/">About</a> · <a href="/privacy-policy/">Privacy Policy</a>.</p>
+"""
+_legal_pages = [
+    ("about", "About — Dawn of War 4 Units", "About Dawn of War 4 Units: an unofficial fan unit database for Warhammer 40,000: Dawn of War IV, its sources and disclaimer.", _about),
+    ("contact", "Contact — Dawn of War 4 Units", "Contact Dawn of War 4 Units: corrections, copyright requests and everything else.", _contact),
+    ("privacy-policy", "Privacy Policy — Dawn of War 4 Units", "Privacy Policy for Dawn of War 4 Units: no accounts, browser-only filters, server logs and Google advertising disclosures.", _privacy),    ("terms", "Terms of Use — Dawn of War 4 Units", "Terms of Use for Dawn of War 4 Units: an independent fan site, information only, acceptable use and limitation of liability.", _terms),
+]
+for _slug, _title, _desc, _body in _legal_pages:
+    _out = page(_title, _desc, "%s/%s/" % (BASE, _slug), _body, css_extra=LEGAL_CSS)
+    _d = os.path.join(ROOT, _slug)
+    os.makedirs(_d, exist_ok=True)
+    with open(os.path.join(_d, "index.html"), "w", encoding="utf-8") as _f:
+        _f.write(_out)
+    print("wrote legal", _slug)
+
+# ---------------------------------------------------------------------------
+# robots / sitemap / README
+# ---------------------------------------------------------------------------
+with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
+    f.write("User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % BASE)
+
+sm = ['<?xml version="1.0" encoding="UTF-8"?>']
+sm.append('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
+sm.append('  <url><loc>%s/</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>' % BASE)
+for key in UNIT_ORDER:
+    sm.append('  <url><loc>%s/%s/</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>' % (BASE, key))
+sm.append('  <url><loc>%s/build-order/</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>' % BASE)
+sm.append('  <url><loc>%s/patch-notes/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>' % BASE)
+for _s in ["about", "contact", "privacy-policy", "terms"]:
+    sm.append('  <url><loc>%s/%s/</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>' % (BASE, _s))
+sm.append('</urlset>')
+with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
+    f.write("\n".join(sm) + "\n")
+
+print("built: index.html + %d faction pages + build-order" % len(UNIT_ORDER))
+print("total units:", total_units)
+
+
+# ================= GEO block (added 2026-12-22) =================
+# Injects FAQPage / WebSite JSON-LD into every generated page and writes llms.txt.
+# Runs on every `python build.py`, so structured data and llms.txt never go stale.
+import glob, html, json, re
+
+SITE_GEO = {
+    "name": "Dawn of War 4 Units",
+    "tagline": "Dawn of War 4 (DoW4) unit roster, stats, types and build orders — 70 squads, vehicles, walkers, constructs and commanders across the four launch armies.",
+    "facts": [
+        "Dawn of War 4 is developed by KING Art; the four launch armies are Space Marines, Orks, Necrons and Adeptus Mechanicus.",
+        "70 combat units and commanders are named on the roster (data checked 18 December 2026), compiled from KING Art faction deep dives, Steam announcements, Wargamer's roster, GameWatcher and MGN.",
+        "Patch 2 (17 December 2026): balance changes focused on Orks and Walker units, gameplay and stability fixes, quality-of-life improvements and 100+ new Space Marine decals.",
+        "Unit notes were compiled before Patch 2 - verify values in game before acting, because balance changes with patches.",
+    ],
+    "note": "Independent fan guide, not affiliated with KING Art, Deep Silver, Games Workshop, Sega or the Dawn of War franchise owners.",
+}
+
+
+def _geo_strip(s):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s))).strip()
+
+
+def _geo_faq_items(html_text):
+    items = []
+    for m in re.finditer(r'<details class="faq">\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>\s*</details>', html_text, re.S):
+        q, a = _geo_strip(m.group(1)), _geo_strip(m.group(2))
+        if q and a:
+            items.append({"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}})
+    for m in re.finditer(r'<div class="faq"[^>]*>\s*<h3>(.*?)</h3>\s*<p>(.*?)</p>\s*</div>', html_text, re.S):
+        q, a = _geo_strip(m.group(1)), _geo_strip(m.group(2))
+        if q and a:
+            items.append({"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}})
+    return items
+
+
+_geo_pages = []
+for _f in sorted(glob.glob(os.path.join(ROOT, "**", "index.html"), recursive=True)):
+    _rel = os.path.relpath(_f, ROOT).replace("\\", "/")
+    if _rel.startswith("archive/") or _rel.startswith("_") or _rel.startswith("."):
+        continue
+    _h = open(_f, encoding="utf-8").read()
+    _slug = "" if _rel == "index.html" else _rel[:-len("/index.html")]
+    _t = re.search(r"<title>(.*?)</title>", _h, re.S)
+    _d = re.search(r'<meta name="description" content="(.*?)">', _h, re.S)
+    _title = html.unescape(_t.group(1)).strip() if _t else _slug
+    _desc = html.unescape(_d.group(1)).strip() if _d else ""
+    _geo_pages.append((_slug, _title, _desc))
+    if "application/ld+json" in _h:
+        continue
+    _blocks = []
+    if _slug == "":
+        _blocks.append({"@context": "https://schema.org", "@type": "WebSite", "name": SITE_GEO["name"],
+                        "url": BASE + "/", "description": _desc, "inLanguage": "en"})
+    _faqs = _geo_faq_items(_h)
+    if _faqs:
+        _blocks.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": _faqs})
+    if _blocks:
+        _ld = "\n".join('<script type="application/ld+json">%s</script>'
+                        % json.dumps(b, ensure_ascii=False).replace("</", "<\\/") for b in _blocks)
+        _h = _h.replace("</head>", _ld + "\n</head>", 1)
+        open(_f, "w", encoding="utf-8", newline="\n").write(_h)
+
+# ---- llms.txt ----
+_ll = ["# " + SITE_GEO["name"], "", "> " + SITE_GEO["tagline"], "", "Key facts:", ""]
+_ll += ["- " + x for x in SITE_GEO["facts"]]
+_ll += ["", "## Pages", ""]
+for _slug, _title, _desc in _geo_pages:
+    _url = BASE + ("/" if _slug == "" else "/%s/" % _slug)
+    _ll.append("- [%s](%s): %s" % (_title, _url, _desc))
+_ll += ["", "## Notes", "",
+        "- " + SITE_GEO["note"],
+        "- Every page carries FAQPage JSON-LD mirrored from its visible FAQ; the home page also carries WebSite JSON-LD.",
+        "- Rebuild: python build.py regenerates pages, sitemap.xml, JSON-LD and this llms.txt."]
+with open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8", newline="\n") as _lf:
+    _lf.write("\n".join(_ll) + "\n")
+print("GEO: JSON-LD injected, llms.txt written (%d pages)" % len(_geo_pages))
