@@ -836,7 +836,7 @@ for _slug, _title, _desc, _body in _legal_pages:
 # robots / sitemap / README
 # ---------------------------------------------------------------------------
 with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
-    f.write("User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % BASE)
+    f.write("User-agent: *\nAllow: /\n\n# AI search and assistant crawlers are welcome\nUser-agent: GPTBot\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: ClaudeBot\nUser-agent: Claude-SearchBot\nUser-agent: PerplexityBot\nUser-agent: Google-Extended\nUser-agent: Applebot-Extended\nUser-agent: CCBot\nUser-agent: meta-externalagent\nUser-agent: Bytespider\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % BASE)
 
 sm = ['<?xml version="1.0" encoding="UTF-8"?>']
 sm.append('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
