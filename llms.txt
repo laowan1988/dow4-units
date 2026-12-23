@@ -8,6 +8,8 @@ Key facts:
 - 70 combat units and commanders are named on the roster (data checked 18 December 2026), compiled from KING Art faction deep dives, Steam announcements, Wargamer's roster, GameWatcher and MGN.
 - Patch 2 (17 December 2026): balance changes focused on Orks and Walker units, gameplay and stability fixes, quality-of-life improvements and 100+ new Space Marine decals.
 - Unit notes were compiled before Patch 2 - verify values in game before acting, because balance changes with patches.
+- KING Art's 18 December 2026 development update lists the 2027 roadmap: Crusade Mode (free, early 2027), multiplayer pings, spectator mode, replays, new maps, new Commanders for Last Stand and Crusade, map packs, the Mission Editor, the Blood Ravens Story Prologue and the AFTERMATH campaign expansion (Year 1 Expansion).
+- KING Art's 22 December 2026 end-of-year message: 22 million+ battles played and 2.7 million+ Painter uses since launch; multiplayer pick and win rates from launch to Patch 2: Space Marines 41.5% / 50.5%, Necrons 21.9% / 55.5% (highest win rate), Orks 19.3% / 44.5%, Adeptus Mechanicus 17.3% / 48.0%.
 
 ## Pages
 
@@ -18,7 +20,7 @@ Key facts:
 - [Dawn of War 4 Units — Full Roster, Stats & Types (2026)](https://dow4-units.395632882.workers.dev/): Every Dawn of War 4 unit by faction: Space Marines, Orks, Necrons and Adeptus Mechanicus. Filterable roster with unit types, roles and confirmed stats.
 - [Dawn of War 4 Necron Units — Full List & Costs (2026)](https://dow4-units.395632882.workers.dev/necrons/): All 15 Necron units in Dawn of War 4 with Dominion costs: Warriors, Immortals, Scarabs, Deathmarks, Monolith, Void Dragon and more.
 - [Dawn of War 4 Ork Units — Full List & Roles (2026)](https://dow4-units.395632882.workers.dev/orks/): All 22 Ork units in Dawn of War 4: Boyz, Gretchin, Squighog Riders, Meganobz, Gorkanaut, Warbosses and more. Full list with types and roles.
-- [Dawn of War 4 Patch Notes — Patch 1, Patch 2 & Dev Update](https://dow4-units.395632882.workers.dev/patch-notes/): Dawn of War 4 patch notes in one place: Patch 1 (10 Dec), Patch 2 (17 Dec) and the 18 Dec dev update — Ork/Walker balance, input fixes, matchmaking, decals.
+- [Dawn of War 4 Patch Notes & 2027 Roadmap — Patch 1, Patch 2](https://dow4-units.395632882.workers.dev/patch-notes/): Dawn of War 4 patch notes and roadmap: Patch 1 (10 Dec), Patch 2 (17 Dec), the 18 Dec dev update and 22 Dec message — Crusade Mode early 2027, faction stats, decals.
 - [Privacy Policy — Dawn of War 4 Units](https://dow4-units.395632882.workers.dev/privacy-policy/): Privacy Policy for Dawn of War 4 Units: no accounts, browser-only filters, server logs and Google advertising disclosures.
 - [Dawn of War 4 Space Marine Units — Full List & Roles (2026)](https://dow4-units.395632882.workers.dev/space-marines/): All 19 Space Marine units in Dawn of War 4: Intercessors, Terminators, Dreadnoughts, Gladiator tanks, chapters and roles. Full list with types and notes.
 - [Terms of Use — Dawn of War 4 Units](https://dow4-units.395632882.workers.dev/terms/): Terms of Use for Dawn of War 4 Units: an independent fan site, information only, acceptable use and limitation of liability.
