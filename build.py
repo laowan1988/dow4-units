@@ -360,7 +360,7 @@ home = """
   <div class="fresh">
     <div><b>Data checked 18 December 2026.</b> Compiled from KING Art's faction deep dives and Steam announcements, Wargamer's roster, GameWatcher unit pages and MGN's unit list. Balances change with patches — verify before acting.</div>
   </div>
-  <div style="background:#fff;border:1px solid #e2e2dc;border-left:3px solid #c8402e;border-radius:9px;padding:12px 14px;margin-top:10px;font-size:14px;color:#5f5e5a"><b style="color:#1a1a1a">Patch 2 (17 Dec 2026):</b> balance changes focused on the Orks and Walker units, plus gameplay and stability fixes, quality-of-life improvements, and 100+ new Space Marine decals in the editor. Individual unit notes here were compiled before Patch 2 — verify before acting.</div>
+  <div style="background:#fff;border:1px solid #e2e2dc;border-left:3px solid #c8402e;border-radius:9px;padding:12px 14px;margin-top:10px;font-size:14px;color:#5f5e5a"><b style="color:#1a1a1a">Patch 2 (17 Dec 2026):</b> balance changes focused on the Orks and Walker units, plus gameplay and stability fixes, quality-of-life improvements, and 100+ new Space Marine decals in the editor. Individual unit notes here were compiled before Patch 2 — verify before acting.<br><b>22 Dec 2026 — KING Art end-of-year message:</b> 22M+ battles played since launch; Necrons hold the highest multiplayer win rate (55.5%); the first free content drop of 2027 is <b>Crusade Mode</b> (early 2027), with pings, spectator mode, replays and new maps before it. <a href="/patch-notes/">See the roadmap →</a></div>
 
   <div class="stats">
     <div class="stat"><b>4</b><span>launch armies: Space Marines, Orks, Necrons, Adeptus Mechanicus</span></div>
@@ -426,7 +426,7 @@ home = """
       <a class="card" href="/necrons/"><b>Necron units</b><span>15 units · Dominion costs, energy matrix</span></a>
       <a class="card" href="/adeptus-mechanicus/"><b>Adeptus Mechanicus units</b><span>14 units · Noosphere network, knights</span></a>
       <a class="card" href="/build-order/"><b>Dawn of War 4 build orders</b><span>Common openers for all four factions</span></a>
-      <a class="card" href="/patch-notes/"><b>Patch notes &amp; dev updates</b><span>Patch 1, Patch 2 and the 18 Dec development update</span></a>
+      <a class="card" href="/patch-notes/"><b>Patch notes &amp; 2027 roadmap</b><span>Patch 1, Patch 2, the 18 Dec dev update and the 22 Dec KING Art message</span></a>
     </div>
   </section>
 
@@ -653,9 +653,9 @@ with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
 
 patch = """
   <h1>Dawn of War 4 Patch Notes &amp; Development Updates</h1>
-  <p class="lede">Every official balance pass and development update since launch, in one place: Patch 1 (10 December 2026), Patch 2 (17 December 2026) and the development update that followed on 18 December.</p>
+  <p class="lede">Every official balance pass, development update and roadmap message since launch, in one place: Patch 1 (10 December 2026), Patch 2 (17 December 2026), the development update of 18 December and KING Art's end-of-year message of 22 December with the 2027 roadmap.</p>
 
-  <div class="fresh"><div><b>Latest: Patch 2 (17 Dec 2026).</b> Balance work focused on the Orks and Walker units, plus gameplay and stability fixes, quality-of-life improvements and 100+ new Space Marine decals for the Painter. A development update on 18 December set out what comes next.</div></div>
+  <div class="fresh"><div><b>Latest: KING Art end-of-year message (22 Dec 2026).</b> 22M+ battles played since launch; multiplayer stats put Space Marines at 41.5% of picks and Necrons at the top win rate (55.5%). The 2027 roadmap, detailed in the 18 December development update, opens with <b>Crusade Mode</b> — a free content update due in the opening months of 2027. <b>Latest patch is still Patch 2 (17 Dec 2026).</b></div></div>
 
   <section>
     <h2>Patch index</h2>
@@ -664,7 +664,8 @@ patch = """
       <tbody>
         <tr><td>10 Dec 2026</td><td><b>Patch 1</b></td><td>First major patch: input responsiveness across all modes (input and unit selection, cursor-lock fix, build-menu hotkeys, numpad modifiers); faster matchmaking (wider search band, faster widening in the first three minutes, matchmaking timer, saved preferences); Multiplayer and Last Stand balance; fixes and quality-of-life changes.</td></tr>
         <tr><td>17 Dec 2026</td><td><b>Patch 2</b></td><td>Balance changes focused on the Orks and Walker units; gameplay and stability fixes; quality-of-life improvements; Painter expanded with 100+ new Space Marine decals.</td></tr>
-        <tr><td>18 Dec 2026</td><td><b>Development Update</b></td><td>Post-launch priorities: performance optimisation, stability, battlefield responsiveness, unit behaviour, gameplay balancing and fair play in online matches — with a look ahead to 2027.</td></tr>
+        <tr><td>18 Dec 2026</td><td><b>Development Update</b></td><td>Post-launch priorities plus the 2027 roadmap: Crusade Mode (free, early 2027), multiplayer pings, spectator mode, replays, new maps, new commanders for Last Stand and Crusade, map packs, Mission Editor, Blood Ravens Story Prologue and the AFTERMATH campaign expansion.</td></tr>
+        <tr><td>22 Dec 2026</td><td><b>KING Art end-of-year message</b></td><td>22M+ battles and 2.7M Painter uses since launch; multiplayer faction stats; the team is exploring content beyond the Year 1 Expansion with Games Workshop and Deep Silver.</td></tr>
       </tbody>
     </table>
     <p>Official notes: <a href="https://store.steampowered.com/news/app/2272360" rel="nofollow noopener" target="_blank">Dawn of War IV news on Steam</a>. This page is an unofficial summary.</p>
@@ -689,8 +690,23 @@ patch = """
   </section>
 
   <section>
-    <h2>Development Update — what's next</h2>
-    <p>The 18 December update names the team's ongoing priorities: further performance optimisation and loading times, stability, battlefield responsiveness, unit behaviour, gameplay balancing and fair play in online matches. It also looks ahead to how the war will expand in 2027; details of that are not announced yet.</p>
+    <h2>Development Update — the 2027 roadmap</h2>
+    <p>The 18 December update sets out what comes in 2027. In the opening months: <b>Multiplayer Pings, Spectator Mode and Replays</b>, plus new maps. The headline is <b>Crusade Mode</b> — a substantial free content update described as "a whole new way to experience Dawn of War IV".</p>
+    <p>Across the rest of the year: new playable Commanders for Last Stand and Crusade, additional map packs and the Mission Editor. As part of the <b>Year 1 Expansion</b>, the story continues with the <b>Blood Ravens Story Prologue</b> and the <b>AFTERMATH</b> campaign expansion. An updated Year 1 roadmap is promised for the new year.</p>
+    <p>The team's stated priorities alongside new content: performance optimisation (especially loading times), stability, battlefield responsiveness, unit behaviour, gameplay balancing and fair play in online matches.</p>
+
+    <h3>KING Art end-of-year message (22 Dec 2026) — the numbers</h3>
+    <p>More than <b>22 million battles</b> have been played across Kronus, and the Painter has been used over <b>2.7 million times</b>. The studio says the launch "opens up some very exciting possibilities" and that it is exploring, with Games Workshop and Deep Silver, where to take the game beyond the Year 1 Expansion.</p>
+    <table>
+      <thead><tr><th>Faction (multiplayer, launch to Patch 2)</th><th>Pick rate</th><th>Win rate</th></tr></thead>
+      <tbody>
+        <tr><td>Space Marines</td><td>41.5%</td><td>50.5%</td></tr>
+        <tr><td>Necrons</td><td>21.9%</td><td><b>55.5%</b> (highest)</td></tr>
+        <tr><td>Orks</td><td>19.3%</td><td>44.5%</td></tr>
+        <tr><td>Adeptus Mechanicus</td><td>17.3%</td><td>48.0%</td></tr>
+      </tbody>
+    </table>
+    <p>The studio adds that faction-wide win rates only tell part of the story: Necrons perform especially well in mid-length battles, Adeptus Mechanicus in longer ones, while Ork win rates fall as battles go on. Space Marine win rates stay consistent across battle lengths, and individual Commanders differ widely within the same faction.</p>
   </section>
 
   <section>
@@ -700,7 +716,9 @@ patch = """
 
   <section>
     <h2>Questions</h2>
-    <div class="faq"><h3>What is the latest Dawn of War 4 patch?</h3><p>Patch 2, released 17 December 2026. It focuses on Orks and Walker balance, with fixes, quality-of-life changes and 100+ new Space Marine decals for the Painter. A development update followed on 18 December.</p></div>
+    <div class="faq"><h3>What is the latest Dawn of War 4 patch?</h3><p>Patch 2, released 17 December 2026. It focuses on Orks and Walker balance, with fixes, quality-of-life changes and 100+ new Space Marine decals for the Painter. Since then KING Art has published a development update (18 December) and an end-of-year message (22 December) — no Patch 3 yet.</p></div>
+    <div class="faq"><h3>When is Crusade Mode coming to Dawn of War 4?</h3><p>In the opening months of 2027, as a free content update. KING Art says it will show the mode in more detail in the coming weeks, alongside an updated Year 1 roadmap.</p></div>
+    <div class="faq"><h3>Which faction wins most in Dawn of War 4 multiplayer?</h3><p>Necrons, with a 55.5% win rate from launch to Patch 2 (on a 21.9% pick rate). Space Marines are the most-picked faction at 41.5% (50.5% win rate), Orks sit at 44.5% and Adeptus Mechanicus at 48.0%.</p></div>
     <div class="faq"><h3>Where are the official patch notes?</h3><p>On the game's Steam news hub: <a href="https://store.steampowered.com/news/app/2272360" rel="nofollow noopener" target="_blank">store.steampowered.com/news/app/2272360</a>. This page is a fan summary.</p></div>
     <div class="faq"><h3>Did Patch 2 change the Orks?</h3><p>Yes — Orks and Walker units were the focus of Patch 2's balance changes.</p></div>
     <div class="faq"><h3>What are the new Painter decals?</h3><p>100+ Space Marine decals, including Retributors, Blood Angels, Scythes of the Emperor, Sons of Medusa and Mortifactors (Astartes II chapters), plus Carcharodons, Raptors, Flesh Tearers, Black Dragons and Iron Snakes.</p></div>
@@ -708,8 +726,8 @@ patch = """
 """
 
 patch_html = page(
-    "Dawn of War 4 Patch Notes — Patch 1, Patch 2 & Dev Update",
-    "Dawn of War 4 patch notes in one place: Patch 1 (10 Dec), Patch 2 (17 Dec) and the 18 Dec dev update — Ork/Walker balance, input fixes, matchmaking, decals.",
+    "Dawn of War 4 Patch Notes & 2027 Roadmap — Patch 1, Patch 2",
+    "Dawn of War 4 patch notes and roadmap: Patch 1 (10 Dec), Patch 2 (17 Dec), the 18 Dec dev update and 22 Dec message — Crusade Mode early 2027, faction stats, decals.",
     BASE + "/patch-notes/",
     patch,
 )
@@ -868,6 +886,8 @@ SITE_GEO = {
         "70 combat units and commanders are named on the roster (data checked 18 December 2026), compiled from KING Art faction deep dives, Steam announcements, Wargamer's roster, GameWatcher and MGN.",
         "Patch 2 (17 December 2026): balance changes focused on Orks and Walker units, gameplay and stability fixes, quality-of-life improvements and 100+ new Space Marine decals.",
         "Unit notes were compiled before Patch 2 - verify values in game before acting, because balance changes with patches.",
+        "KING Art's 18 December 2026 development update lists the 2027 roadmap: Crusade Mode (free, early 2027), multiplayer pings, spectator mode, replays, new maps, new Commanders for Last Stand and Crusade, map packs, the Mission Editor, the Blood Ravens Story Prologue and the AFTERMATH campaign expansion (Year 1 Expansion).",
+        "KING Art's 22 December 2026 end-of-year message: 22 million+ battles played and 2.7 million+ Painter uses since launch; multiplayer pick and win rates from launch to Patch 2: Space Marines 41.5% / 50.5%, Necrons 21.9% / 55.5% (highest win rate), Orks 19.3% / 44.5%, Adeptus Mechanicus 17.3% / 48.0%.",
     ],
     "note": "Independent fan guide, not affiliated with KING Art, Deep Silver, Games Workshop, Sega or the Dawn of War franchise owners.",
 }
