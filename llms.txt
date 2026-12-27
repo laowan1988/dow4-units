@@ -5,9 +5,11 @@
 Key facts:
 
 - Dawn of War 4 is developed by KING Art; the four launch armies are Space Marines, Orks, Necrons and Adeptus Mechanicus.
-- 70 combat units and commanders are named on the roster (data checked 18 December 2026), compiled from KING Art faction deep dives, Steam announcements, Wargamer's roster, GameWatcher and MGN.
-- Patch 2 (17 December 2026): balance changes focused on Orks and Walker units, gameplay and stability fixes, quality-of-life improvements and 100+ new Space Marine decals.
-- Unit notes were compiled before Patch 2 - verify values in game before acting, because balance changes with patches.
+- 70 combat units and commanders are named on the roster (roster checked 18 December 2026), compiled from KING Art faction deep dives, Steam announcements, Wargamer's roster, GameWatcher and MGN.
+- Per-unit costs (Requisition + Power, or Dominion for Necrons), build requirements, squad size and HP come from the community stat database at dawnofwar4.wikitactics.com (updated 21 December 2026); KING Art has not released an official stat sheet.
+- Patch 2 (17 December 2026) focused on Orks and Walker units: Beast Snagga Boyz and the Beast Snagga Hut were nerfed, while Stormboyz, Squighog Boyz, Meganobz, Deff Dread and Gorkanaut were buffed; Redemptor Dreadnought and Invictor Warsuit were buffed; Kataphron Destroyer flamer range increased.
+- Patch 1 (10 December 2026) nerfed Sicarian Ruststalkers, increased HQ structure HP, and limited the Necron Translocation Science stratagem to a friendly Power Matrix.
+- Build orders after Patch 2: Space Marines open Chapel Barracks into three Intercessors plus Auspex Shrines; Orks open Boyz Fort into Stormboyz and Meganobz; Necrons open Convergences of Dominion, Tomb Citadel II around two minutes, then Immortals; Adeptus Mechanicus open two War Cohort Altars and five Skitarii squads before Kataphrons.
 - KING Art's 18 December 2026 development update lists the 2027 roadmap: Crusade Mode (free, early 2027), multiplayer pings, spectator mode, replays, new maps, new Commanders for Last Stand and Crusade, map packs, the Mission Editor, the Blood Ravens Story Prologue and the AFTERMATH campaign expansion (Year 1 Expansion).
 - KING Art's 22 December 2026 end-of-year message: 22 million+ battles played and 2.7 million+ Painter uses since launch; multiplayer pick and win rates from launch to Patch 2: Space Marines 41.5% / 50.5%, Necrons 21.9% / 55.5% (highest win rate), Orks 19.3% / 44.5%, Adeptus Mechanicus 17.3% / 48.0%.
 
