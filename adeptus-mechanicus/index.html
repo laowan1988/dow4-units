@@ -42,6 +42,10 @@ a{color:var(--accent)}
 #q{width:100%;padding:11px 13px;font-size:15px;font-family:inherit;border:1px solid var(--line);border-radius:9px}
 .count{font-size:13px;color:var(--muted);margin-top:8px}
 table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0 18px;background:var(--card)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0 18px}
+.tw table{margin:0;min-width:560px}
+.steps td:first-child{white-space:nowrap;font-weight:600;color:var(--ink)}
+.lead-ans{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:9px;padding:12px 14px;margin:0 0 10px;font-size:14.5px;color:var(--ink)}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:#f5f4ef;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:600;white-space:nowrap}
 td.ctr{white-space:nowrap;color:var(--muted);font-size:13px}
@@ -62,7 +66,7 @@ footer p{margin-bottom:8px;font-size:13px}
 
 
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many Adeptus Mechanicus units are in Dawn of War 4?", "acceptedAnswer": {"@type": "Answer", "text": "14 Adeptus Mechanicus units and commanders are confirmed by name."}}, {"@type": "Question", "name": "What is the Noosphere network?", "acceptedAnswer": {"@type": "Answer", "text": "A system of linked nodes that grants buffs to the faction's units and structures. Building it early is the core of most AdMech openers."}}, {"@type": "Question", "name": "Who is the Knight Castellan?", "acceptedAnswer": {"@type": "Answer", "text": "A House Raven knight that arrives by Drop Keep — the largest single unit available to the faction."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many Adeptus Mechanicus units are in Dawn of War 4?", "acceptedAnswer": {"@type": "Answer", "text": "14 Adeptus Mechanicus units and commanders are confirmed by name."}}, {"@type": "Question", "name": "What is the Noosphere network?", "acceptedAnswer": {"@type": "Answer", "text": "A system of linked nodes that grants buffs to the faction's units and structures. Building it early is the core of most AdMech openers."}}, {"@type": "Question", "name": "Who is the Knight Castellan?", "acceptedAnswer": {"@type": "Answer", "text": "A House Raven knight that arrives by Drop Keep — the largest single unit available to the faction."}}, {"@type": "Question", "name": "How much do Adeptus Mechanicus units cost?", "acceptedAnswer": {"@type": "Answer", "text": "Skitarii Rangers and Vanguards 100 Requisition; Cybernetica Datasmith 90; Kataphron Breachers and Destroyers 190 + 15 Power; Corpuscarii Electro-priests 250 + 20; Sicarian Ruststalkers 300 + 35; Ironstrider Ballistarius 370 + 30; Kastelan Robot Maniple 400 + 50; Onager Dunecrawler 550 + 60; Skorpius Disintegrator 620 + 110; Knight Castellan 1,000 + 380. Several units also need a Noosphere network level: Corpuscarii 4, Ironstrider and Kastelan 5, Skorpius 7."}}, {"@type": "Question", "name": "What changed for Adeptus Mechanicus in Patch 1 and Patch 2?", "acceptedAnswer": {"@type": "Answer", "text": "Patch 1 nerfed Sicarian Ruststalkers: lower overall damage, lower armour penetration, far less damage against vehicles and structures, and higher Requisition and Power cost (datamine: 300 Req + 35 Power). Patch 2 increased Kataphron Destroyer Flamer range."}}]}</script>
 </head>
 <body>
 
@@ -88,7 +92,7 @@ footer p{margin-bottom:8px;font-size:13px}
   <p class="lede">All 14 Adeptus Mechanicus units and commanders in Dawn of War 4 — the node-network army that fights with long-range firepower and big walkers.</p>
 
   <div class="fresh">
-    <div><b>Data checked 18 December 2026.</b> Compiled from KING Art's faction deep dives, Wargamer's roster, GameWatcher unit pages and MGN's unit list. Balances change with patches.</div>
+    <div><b>Data checked 27 December 2026.</b> Roster compiled from KING Art's faction deep dives, Wargamer, GameWatcher and MGN (checked 18 December 2026). Costs, HP and build requirements from the community stat database at wikitactics (updated 21 December 2026). Patch changes from KING Art's official Patch 1 and Patch 2 notes.</div>
   </div>
 
   <section>
@@ -112,6 +116,44 @@ footer p{margin-bottom:8px;font-size:13px}
         <tr><td class="u">Skitarii Marshal</td><td class="ctr">Commander</td><td></td></tr>
       </tbody>
     </table>
+  </section>
+
+  <section id="stats">
+    <h2>Adeptus Mechanicus unit costs, stats and requirements</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Unit</th><th>Role</th><th>Primary weapon</th><th>Cost</th><th>Requires</th><th>Squad</th><th>HP</th></tr></thead>
+      <tbody>
+        <tr><td class="u">Corpuscarii Electro-priests</td><td>All-purpose infantry</td><td>Gauntlets</td><td class="ctr">250 Req + 20 Power</td><td>Omnissian Cult (Noosphere 4)</td><td class="ctr">5</td><td class="ctr">1,500</td></tr>
+        <tr><td class="u">Cybernetica Datasmith</td><td>Utility infantry</td><td>Gamma Pistol</td><td class="ctr">90 Req</td><td>Dominus Forgeshrine / Omnissian Cult</td><td class="ctr">1</td><td class="ctr">500</td></tr>
+        <tr><td class="u">Ironstrider Ballistarius</td><td>Anti-infantry walker</td><td>Twin Cognis Autocannon</td><td class="ctr">370 Req + 30 Power</td><td>War Cohort Altar (Noosphere 5)</td><td class="ctr">1</td><td class="ctr">2,000</td></tr>
+        <tr><td class="u">Kastelan Robot Maniple</td><td>Elite constructs</td><td>Incendine Combustor</td><td class="ctr">400 Req + 50 Power</td><td>Omnissian Cult (Noosphere 5)</td><td class="ctr">2</td><td class="ctr">2,200</td></tr>
+        <tr><td class="u">Kataphron Breachers</td><td>Anti-armour infantry</td><td>Heavy Arc Rifle</td><td class="ctr">190 Req + 15 Power</td><td>Omnissian Cult</td><td class="ctr">3</td><td class="ctr">1,800</td></tr>
+        <tr><td class="u">Kataphron Destroyers</td><td>All-purpose infantry</td><td>Heavy Grav-cannon</td><td class="ctr">190 Req + 15 Power</td><td>Omnissian Cult</td><td class="ctr">3</td><td class="ctr">1,800</td></tr>
+        <tr><td class="u">Knight Castellan</td><td>Super-heavy walker</td><td>Plasma Decimator</td><td class="ctr">1,000 Req + 380 Power</td><td>Drop Keep (House Raven)</td><td class="ctr">1</td><td class="ctr">7,000</td></tr>
+        <tr><td class="u">Nulpherus-1</td><td>Hero</td><td>Volkite Blaster</td><td class="ctr">Campaign only</td><td>Not fieldable in skirmish</td><td class="ctr">1</td><td class="ctr">1,000</td></tr>
+        <tr><td class="u">Onager Dunecrawler</td><td>Anti-infantry walker</td><td>Eradication Beamer</td><td class="ctr">550 Req + 60 Power</td><td>War Cohort Armoury</td><td class="ctr">1</td><td class="ctr">3,200</td></tr>
+        <tr><td class="u">Sicarian Ruststalkers</td><td>Melee infantry</td><td>Transonic blades</td><td class="ctr">300 Req + 35 Power</td><td>War Cohort Altar</td><td class="ctr">5</td><td class="ctr">1,000</td></tr>
+        <tr><td class="u">Skitarii Marshal</td><td>Commander</td><td>Plasma Caliver</td><td class="ctr">370 Req + 30 Power</td><td>Dominus Forgeshrine</td><td class="ctr">3</td><td class="ctr">1,970</td></tr>
+        <tr><td class="u">Skitarii Rangers</td><td>All-purpose infantry</td><td>Galvanic Rifle</td><td class="ctr">100 Req</td><td>War Cohort Altar</td><td class="ctr">10</td><td class="ctr">1,100</td></tr>
+        <tr><td class="u">Skitarii Vanguards</td><td>Light infantry</td><td>Radium Carbine</td><td class="ctr">100 Req</td><td>War Cohort Altar</td><td class="ctr">10</td><td class="ctr">1,100</td></tr>
+        <tr><td class="u">Skorpius Disintegrator</td><td>Vehicle</td><td>Ferrumite Cannon</td><td class="ctr">620 Req + 110 Power</td><td>War Cohort Armoury (Noosphere 7)</td><td class="ctr">1</td><td class="ctr">4,200</td></tr>
+        <tr><td class="u">Technoarcheologist</td><td>Commander</td><td>Eradication Pistol</td><td class="ctr">400 Req + 35 Power</td><td>Dominus Forgeshrine</td><td class="ctr">1</td><td class="ctr">2,200</td></tr>
+      </tbody>
+    </table></div>
+    <p>Community stat database figures (wikitactics, updated 21 December 2026), sorted alphabetically. KING Art has not published an official stat sheet; "Req" is Requisition. Values change with patches — verify in game before acting on a number.</p>
+  </section>
+
+  <section id="patch">
+    <h2>Adeptus Mechanicus patch changes</h2>
+    <h3>Patch 1 (10 December 2026) — Ruststalkers nerfed</h3>
+<ul>
+<li><b>Sicarian Ruststalkers</b> — kept their assassin role but became less effective against vehicles and structures and more expensive in numbers: reduced overall damage, reduced armour penetration, reduced damage against vehicles and structures, increased Requisition and Power costs (datamine: 240 Req + 18 Power → 300 Req + 35 Power).</li>
+</ul>
+<h3>Patch 2 (17 December 2026)</h3>
+<ul>
+<li><b>Kataphron Destroyers</b> — increased Flamer range.</li>
+</ul>
+
   </section>
 
   <section>
@@ -146,6 +188,8 @@ footer p{margin-bottom:8px;font-size:13px}
     <div class="faq"><h3>How many Adeptus Mechanicus units are in Dawn of War 4?</h3><p>14 Adeptus Mechanicus units and commanders are confirmed by name.</p></div>
 <div class="faq"><h3>What is the Noosphere network?</h3><p>A system of linked nodes that grants buffs to the faction&#x27;s units and structures. Building it early is the core of most AdMech openers.</p></div>
 <div class="faq"><h3>Who is the Knight Castellan?</h3><p>A House Raven knight that arrives by Drop Keep — the largest single unit available to the faction.</p></div>
+<div class="faq"><h3>How much do Adeptus Mechanicus units cost?</h3><p>Skitarii Rangers and Vanguards 100 Requisition; Cybernetica Datasmith 90; Kataphron Breachers and Destroyers 190 + 15 Power; Corpuscarii Electro-priests 250 + 20; Sicarian Ruststalkers 300 + 35; Ironstrider Ballistarius 370 + 30; Kastelan Robot Maniple 400 + 50; Onager Dunecrawler 550 + 60; Skorpius Disintegrator 620 + 110; Knight Castellan 1,000 + 380. Several units also need a Noosphere network level: Corpuscarii 4, Ironstrider and Kastelan 5, Skorpius 7.</p></div>
+<div class="faq"><h3>What changed for Adeptus Mechanicus in Patch 1 and Patch 2?</h3><p>Patch 1 nerfed Sicarian Ruststalkers: lower overall damage, lower armour penetration, far less damage against vehicles and structures, and higher Requisition and Power cost (datamine: 300 Req + 35 Power). Patch 2 increased Kataphron Destroyer Flamer range.</p></div>
   </section>
 
 
@@ -153,7 +197,7 @@ footer p{margin-bottom:8px;font-size:13px}
 
 <footer>
   <div class="wrap">
-    <p><b>Sources:</b> KING Art faction deep dives and Steam announcements, <a href="https://www.wargamer.com/warhammer-40k-dawn-of-war-4/units" rel="nofollow noopener" target="_blank">Wargamer unit roster</a>, <a href="https://gamewatcher.com/warhammer-40k-dawn-of-war-4/units/canoptek-scarabs" rel="nofollow noopener" target="_blank">GameWatcher unit pages</a>, <a href="https://dawnofwar4.mgn.gg/units-list" rel="nofollow noopener" target="_blank">MGN unit list</a> and <a href="https://dow4builds.win/" rel="nofollow noopener" target="_blank">DoW4Builds</a> (build orders). Data checked 18 December 2026.</p>
+    <p><b>Sources:</b> KING Art official announcements and Steam patch notes (Patch 1, 10 Dec; Patch 2, 17 Dec; 18 Dec development update; 22 Dec message), <a href="https://www.wargamer.com/warhammer-40k-dawn-of-war-4/units" rel="nofollow noopener" target="_blank">Wargamer unit roster</a>, <a href="https://gamewatcher.com/warhammer-40k-dawn-of-war-4/units/canoptek-scarabs" rel="nofollow noopener" target="_blank">GameWatcher unit pages</a>, <a href="https://dawnofwar4.mgn.gg/units-list" rel="nofollow noopener" target="_blank">MGN unit list</a>, the <a href="https://dawnofwar4.wikitactics.com/units" rel="nofollow noopener" target="_blank">Wikitactics community stat database</a> (costs, HP and build requirements, updated 21 December 2026) and <a href="https://outputlag.com/guides/dawn-of-war-4-build-orders/" rel="nofollow noopener" target="_blank">OutputLag</a> plus <a href="https://dow4builds.win/" rel="nofollow noopener" target="_blank">DoW4Builds</a> (build orders). Data checked 27 December 2026.</p>
     <p class="legal-links"><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></p>
     <p class="disclaimer">Unofficial fan resource. Warhammer 40,000 and Dawn of War are trademarks of their respective owners; this site is not affiliated with KING Art, Deep Silver, Games Workshop or Sega. Facts and figures come from public announcements and community sources, and may change with patches. No liability is accepted for decisions made based on this page.</p>
   </div>
