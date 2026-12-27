@@ -42,6 +42,10 @@ a{color:var(--accent)}
 #q{width:100%;padding:11px 13px;font-size:15px;font-family:inherit;border:1px solid var(--line);border-radius:9px}
 .count{font-size:13px;color:var(--muted);margin-top:8px}
 table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0 18px;background:var(--card)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0 18px}
+.tw table{margin:0;min-width:560px}
+.steps td:first-child{white-space:nowrap;font-weight:600;color:var(--ink)}
+.lead-ans{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:9px;padding:12px 14px;margin:0 0 10px;font-size:14.5px;color:var(--ink)}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:#f5f4ef;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:600;white-space:nowrap}
 td.ctr{white-space:nowrap;color:var(--muted);font-size:13px}
@@ -86,7 +90,7 @@ footer p{margin-bottom:8px;font-size:13px}
   <h1>Dawn of War 4 Patch Notes &amp; Development Updates</h1>
   <p class="lede">Every official balance pass, development update and roadmap message since launch, in one place: Patch 1 (10 December 2026), Patch 2 (17 December 2026), the development update of 18 December and KING Art's end-of-year message of 22 December with the 2027 roadmap.</p>
 
-  <div class="fresh"><div><b>Latest: KING Art end-of-year message (22 Dec 2026).</b> 22M+ battles played since launch; multiplayer stats put Space Marines at 41.5% of picks and Necrons at the top win rate (55.5%). The 2027 roadmap, detailed in the 18 December development update, opens with <b>Crusade Mode</b> — a free content update due in the opening months of 2027. <b>Latest patch is still Patch 2 (17 Dec 2026).</b></div></div>
+  <div class="fresh"><div><b>Page updated 27 December 2026.</b> <b>Latest: KING Art end-of-year message (22 Dec 2026).</b> 22M+ battles played since launch; multiplayer stats put Space Marines at 41.5% of picks and Necrons at the top win rate (55.5%). The 2027 roadmap, detailed in the 18 December development update, opens with <b>Crusade Mode</b> — a free content update due in the opening months of 2027. <b>Latest patch is still Patch 2 (17 Dec 2026).</b></div></div>
 
   <section>
     <h2>Patch index</h2>
@@ -104,19 +108,56 @@ footer p{margin-bottom:8px;font-size:13px}
 
   <section>
     <h2>Patch 2 in detail — Orks, Walkers and the Painter</h2>
+    <p>Patch 2 introduces further gameplay balancing changes, with a particular focus on the Orks and Walker units, alongside gameplay and stability fixes and quality-of-life improvements. The official notes describe the changes; figures marked <em>datamine</em> come from the game files as reported by community sources.</p>
+    <h3>Orks</h3>
     <ul>
-      <li><b>Balance:</b> the Ork roster and Walker units are the focus of the changes.</li>
+      <li><b>Beast Snagga Boyz</b> — fixed Thump Guns dealing more damage than intended against vehicles and structures; reduced HP (<em>datamine:</em> 3,000 → 2,300); reduced armour (3 → 2); increased experience required for veterancy levels.</li>
+      <li><b>Squighog Riders</b> — increased HP (1,500 → 2,100); increased melee damage against all targets except structures.</li>
+      <li><b>Stormboyz</b> — reduced Requisition cost (210 → 180); increased HP; increased melee damage.</li>
+      <li><b>Meganobz</b> — increased HP; added an Invulnerable Save (15%).</li>
+      <li><b>Deff Dread</b> — increased HP (4,000 → 5,000) and melee damage; reduced Requisition cost (430 → 380); increased Big Shoota and Kustom Mega-Blasta damage.</li>
+      <li><b>Gorkanaut</b> — increased HP, melee damage and Mega Shoota ranged damage.</li>
+      <li><b>Wurrboy</b> — increased Requisition and Power costs (200/30 → 350/55).</li>
+      <li><b>Gorgutz / Warboss</b> — Shokk Rifle adjusted to match its tooltip: significantly reduced overall damage, increased damage against vehicles and monsters, reduced damage against structures. Kustom Mega-Blasta: increased overall damage and increased damage against vehicles and structures.</li>
+      <li><b>Beast Snagga Hut</b> — increased Requisition and Power costs (100/5 → 130/15).</li>
+    </ul>
+    <p>Also found in the patch 2 game files by community datamines but not itemised in the official notes: Deffkoptas 300 → 280 Requisition, Gunwagon 500 → 450 Requisition, Eliminator Squad range 70 → 60.</p>
+    <h3>Space Marines</h3>
+    <ul>
+      <li><b>Redemptor Dreadnought</b> — increased HP, melee damage, Macro Plasma Incinerator and Heavy Onslaught Gatling damage, and Heavy Flamer range; increased Power cost (55 → 65); added an Invulnerable Save (10%) and Armour of Contempt (gained when killing an enemy unit or reaching a new veterancy level); fixed the Heavy Onslaught Gatling variant moving too close to its target on an attack order.</li>
+      <li><b>Invictor Warsuit</b> — increased HP, melee damage and Twin Ironhail Autocannon damage; added Armour of Contempt (same trigger).</li>
+      <li><b>Cyrus / Captain</b> — reduced Instigator Bolt Rifle range (90 → 60); increased Combi-Plasma ability cooldown.</li>
+    </ul>
+    <h3>Necrons</h3>
+    <ul>
+      <li><b>Canoptek Wraiths</b> — reduced Invulnerable Save.</li>
+      <li><b>Deathmarks</b> — reduced ranged damage; increased accuracy.</li>
+      <li><b>Necron Dominion income</b> — fixed income lower than intended on Ruin's Promise, Silent Desolation, Factory Assault, Machine District, Hivehold, Bad Zones, Cold Haven and Shattered Edifice (4 players) and Scarred Land and Labyrinth of Steel (6 players); slightly reduced Dominion income on Shattered Edifice (4 players) to match similar maps.</li>
+    </ul>
+    <h3>Adeptus Mechanicus</h3>
+    <ul>
+      <li><b>Kataphron Destroyers</b> — increased Flamer range.</li>
+    </ul>
+    <h3>Painter, Maelstrom, Last Stand and QoL</h3>
+    <ul>
       <li><b>Painter:</b> over 100 new Space Marine decals, including emblems from chapters tied to the upcoming Astartes II animation — Retributors, Blood Angels, Scythes of the Emperor, Sons of Medusa and Mortifactors — plus Carcharodons, Raptors, Flesh Tearers, Black Dragons and Iron Snakes.</li>
-      <li><b>Stability and QoL:</b> gameplay and stability fixes plus a range of quality-of-life improvements.</li>
+      <li><b>Maelstrom:</b> reduced Victory Points needed to win (e.g. 2 players 250 → 150, 4 players 500 → 300, 6 players 750 → 450) and adjusted objective escalation timing, so objective control is a more viable route to victory.</li>
+      <li><b>Gameplay &amp; camera options:</b> unit silhouettes when obscured, camera acceleration, instant minimap move, minimap rotation lock; audio options for Shouts/Radio, Guttural and Dialogue voices, main-menu music faction and mute-on-unfocus; an optional in-game match timer.</li>
+      <li><b>Last Stand:</b> fixed Necron teleportation being restricted to the Power Matrix; fixed Wargear effects not applying after a Hero died (Technoarcheologist, Warboss and Captain items).</li>
+      <li><b>Fixes:</b> fixed an issue allowing players to recruit more than one Hero or C'tan Shard; fixed the Ork Stratagem 'Dakka! Dakka! Dakka!' not applying its effects; fixed the Ork AI not recruiting Mekguns; fixed a Necron teleportation shader crash on certain graphics cards.</li>
     </ul>
   </section>
 
   <section>
     <h2>Patch 1 in detail — input, matchmaking, balance</h2>
     <ul>
-      <li><b>Input responsiveness:</b> improved input and unit selection to reduce input delay in all modes, including multiplayer and co-op; fixed mouse cursor locking in fullscreen; fixed build-menu hotkeys and numpad modifiers with control groups.</li>
-      <li><b>Matchmaking:</b> shorter searches for players in a similar rating band — wider starting tolerance, faster widening in the first three minutes, a matchmaking timer and saved preferences.</li>
-      <li><b>Balance and fixes:</b> Multiplayer and Last Stand balancing, bug fixes and quality-of-life changes.</li>
+      <li><b>Input responsiveness:</b> improved input and unit selection to reduce input delay in all modes, including multiplayer and co-op; fixed mouse cursor locking in fullscreen; fixed the Build Menu hotkey when the Stratagem, Wargear or Structure menu was selected; fixed modifier keys affecting number-pad control groups; fixed hotkey icons.</li>
+      <li><b>Matchmaking:</b> shorter searches for players in a similar rating band — wider starting tolerance, faster widening in the first three minutes, a matchmaking timer, saved preferences, chat after a match, and return to the Multiplayer or Ranked tab after a match.</li>
+      <li><b>Units:</b> Sicarian Ruststalkers kept their assassin role but became less effective against vehicles and structures and more expensive in numbers — reduced overall damage, reduced armour penetration, reduced damage against vehicles and structures, increased Requisition and Power costs (datamine: 240 Req + 18 Power → 300 Req + 35 Power).</li>
+      <li><b>Structures:</b> increased maximum HP for the HQ buildings — Chapter Keep, Mega Bossbunka, Dominus Forgeshrine and Tomb Citadel (all tiers).</li>
+      <li><b>Stratagems:</b> shorter anticipation timer across all stratagems; Translocation Science can now only teleport units inside a friendly Power Matrix; Gravity Pulse cooldown increased; Precognition no longer costs Command Points.</li>
+      <li><b>Last Stand:</b> increased damage bonuses on several Wargear items (Captain, Chaplain, Chronomancer and Warboss items) to make Commander-focused builds more competitive with Companion-heavy builds; fixed Wargear effects not applying as described for the Warboss, Captain and Technoarcheologist.</li>
+      <li><b>Other:</b> fixed a stability issue from extensive use of the Necron Reserve; fixed Photo Mode scene loading in Orbit mode and the Focus Depth setting.</li>
     </ul>
   </section>
 
@@ -142,7 +183,7 @@ footer p{margin-bottom:8px;font-size:13px}
 
   <section>
     <h2>What this means for the unit pages</h2>
-    <p>The unit lists on this site were compiled from launch-window sources (data checked 18 December 2026) and do not fully reflect every Patch 1 or Patch 2 change. Treat the <a href="/">unit pages</a> and <a href="/build-order/">build order</a> notes as an overview, and check the official patch notes before acting on a specific number.</p>
+    <p>The rosters on this site were compiled from launch-window sources (checked 18 December 2026) and the per-unit costs and HP come from the community stat database (updated 21 December 2026). Patch 1 and Patch 2 changes are listed on each <a href="/">faction page</a> and in the patch sections above, but the stat tables are not re-derived from the game files after every patch. Check the official patch notes before acting on a specific number.</p>
   </section>
 
   <section>
@@ -160,7 +201,7 @@ footer p{margin-bottom:8px;font-size:13px}
 
 <footer>
   <div class="wrap">
-    <p><b>Sources:</b> KING Art faction deep dives and Steam announcements, <a href="https://www.wargamer.com/warhammer-40k-dawn-of-war-4/units" rel="nofollow noopener" target="_blank">Wargamer unit roster</a>, <a href="https://gamewatcher.com/warhammer-40k-dawn-of-war-4/units/canoptek-scarabs" rel="nofollow noopener" target="_blank">GameWatcher unit pages</a>, <a href="https://dawnofwar4.mgn.gg/units-list" rel="nofollow noopener" target="_blank">MGN unit list</a> and <a href="https://dow4builds.win/" rel="nofollow noopener" target="_blank">DoW4Builds</a> (build orders). Data checked 18 December 2026.</p>
+    <p><b>Sources:</b> KING Art official announcements and Steam patch notes (Patch 1, 10 Dec; Patch 2, 17 Dec; 18 Dec development update; 22 Dec message), <a href="https://www.wargamer.com/warhammer-40k-dawn-of-war-4/units" rel="nofollow noopener" target="_blank">Wargamer unit roster</a>, <a href="https://gamewatcher.com/warhammer-40k-dawn-of-war-4/units/canoptek-scarabs" rel="nofollow noopener" target="_blank">GameWatcher unit pages</a>, <a href="https://dawnofwar4.mgn.gg/units-list" rel="nofollow noopener" target="_blank">MGN unit list</a>, the <a href="https://dawnofwar4.wikitactics.com/units" rel="nofollow noopener" target="_blank">Wikitactics community stat database</a> (costs, HP and build requirements, updated 21 December 2026) and <a href="https://outputlag.com/guides/dawn-of-war-4-build-orders/" rel="nofollow noopener" target="_blank">OutputLag</a> plus <a href="https://dow4builds.win/" rel="nofollow noopener" target="_blank">DoW4Builds</a> (build orders). Data checked 27 December 2026.</p>
     <p class="legal-links"><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></p>
     <p class="disclaimer">Unofficial fan resource. Warhammer 40,000 and Dawn of War are trademarks of their respective owners; this site is not affiliated with KING Art, Deep Silver, Games Workshop or Sega. Facts and figures come from public announcements and community sources, and may change with patches. No liability is accepted for decisions made based on this page.</p>
   </div>
