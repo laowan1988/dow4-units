@@ -42,6 +42,10 @@ a{color:var(--accent)}
 #q{width:100%;padding:11px 13px;font-size:15px;font-family:inherit;border:1px solid var(--line);border-radius:9px}
 .count{font-size:13px;color:var(--muted);margin-top:8px}
 table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0 18px;background:var(--card)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0 18px}
+.tw table{margin:0;min-width:560px}
+.steps td:first-child{white-space:nowrap;font-weight:600;color:var(--ink)}
+.lead-ans{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:9px;padding:12px 14px;margin:0 0 10px;font-size:14.5px;color:var(--ink)}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:#f5f4ef;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:600;white-space:nowrap}
 td.ctr{white-space:nowrap;color:var(--muted);font-size:13px}
@@ -62,7 +66,7 @@ footer p{margin-bottom:8px;font-size:13px}
 
 
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many Ork units are in Dawn of War 4?", "acceptedAnswer": {"@type": "Answer", "text": "22 Ork units and commanders are confirmed by name, including the psykers Wurrboy and Buzzsnap. That makes the Orks the largest roster among the four launch armies."}}, {"@type": "Question", "name": "What is the Waaagh! mechanic?", "acceptedAnswer": {"@type": "Answer", "text": "A meter that fills from combat, kills and captures. When full it can be triggered for a temporary global buff to Ork attack speed, movement speed and damage."}}, {"@type": "Question", "name": "Which Ork unit is best for beginners?", "acceptedAnswer": {"@type": "Answer", "text": "Boyz with Choppas and Slugga Boyz are cheap and easy to replace. The Beastboss is the commander most openers build towards."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many Ork units are in Dawn of War 4?", "acceptedAnswer": {"@type": "Answer", "text": "22 Ork units and commanders are confirmed by name, including the psykers Wurrboy and Buzzsnap. That makes the Orks the largest roster among the four launch armies."}}, {"@type": "Question", "name": "What is the Waaagh! mechanic?", "acceptedAnswer": {"@type": "Answer", "text": "A meter that fills from combat, kills and captures. When full it can be triggered for a temporary global buff to Ork attack speed, movement speed and damage."}}, {"@type": "Question", "name": "Which Ork unit is best for beginners?", "acceptedAnswer": {"@type": "Answer", "text": "Boyz with Choppas and Slugga Boyz are cheap and easy to replace. The Beastboss is the commander most openers build towards."}}, {"@type": "Question", "name": "How much do Ork units cost in Dawn of War 4?", "acceptedAnswer": {"@type": "Answer", "text": "Gretchin 50 Requisition; Slugga Boyz and Shoota Boyz 160; Stormboyz 180 + 5 Power; Beast Snagga Boyz 150 + 15 Power. Many units are also gated behind Waaagh!: Flash Gitz 10, Meganobz 18, Warboss 18, Wurrboy 18, Deff Dread 28, Gunwagon 40, Gorkanaut 70."}}, {"@type": "Question", "name": "What changed for Orks in Patch 2?", "acceptedAnswer": {"@type": "Answer", "text": "Beast Snagga Boyz were nerfed (lower HP and armour, higher veterancy requirements, Thump Guns fixed against vehicles and structures) and the Beast Snagga Hut now costs 130 Requisition + 15 Power (was 100 + 5). Squighog Boyz, Stormboyz, Meganobz, Deff Dread and Gorkanaut were buffed; Stormboyz cost 180 Requisition and Meganobz gained an invulnerable save. Wurrboy went up to 350 Requisition + 55 Power."}}, {"@type": "Question", "name": "What is the best Ork build order after Patch 2?", "acceptedAnswer": {"@type": "Answer", "text": "Open Boyz Fort (150 Requisition, no Power) into Stormboyz (180 Requisition), then Meganobz once you reach 18 Waaagh!, and add a Beast Snagga Hut or a Deff Dread depending on what the enemy builds. Hut-first Beast Snagga openings still work but cost more Power than before."}}]}</script>
 </head>
 <body>
 
@@ -88,7 +92,7 @@ footer p{margin-bottom:8px;font-size:13px}
   <p class="lede">All 22 Ork squads, vehicles, psykers and bosses in Dawn of War 4 — the cheapest, fastest-expanding army in the game.</p>
 
   <div class="fresh">
-    <div><b>Data checked 18 December 2026.</b> Compiled from KING Art's faction deep dives, Wargamer's roster, GameWatcher unit pages and MGN's unit list. Balances change with patches.</div>
+    <div><b>Data checked 27 December 2026.</b> Roster compiled from KING Art's faction deep dives, Wargamer, GameWatcher and MGN (checked 18 December 2026). Costs, HP and build requirements from the community stat database at wikitactics (updated 21 December 2026). Patch changes from KING Art's official Patch 1 and Patch 2 notes.</div>
   </div>
 
   <section>
@@ -120,6 +124,54 @@ footer p{margin-bottom:8px;font-size:13px}
         <tr><td class="u">Buzzsnap</td><td class="ctr">Psyker</td><td></td></tr>
       </tbody>
     </table>
+  </section>
+
+  <section id="stats">
+    <h2>Orks unit costs, stats and requirements</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Unit</th><th>Role</th><th>Primary weapon</th><th>Cost</th><th>Requires</th><th>Squad</th><th>HP</th></tr></thead>
+      <tbody>
+        <tr><td class="u">Beast Snagga Boyz</td><td>All-purpose infantry</td><td>Slugga</td><td class="ctr">150 Req + 15 Power</td><td>Beast Snagga Hut</td><td class="ctr">10</td><td class="ctr">2,300</td></tr>
+        <tr><td class="u">Beastboss</td><td>Commander</td><td>Kustom Shoota</td><td class="ctr">375 Req + 20 Power</td><td>Mega Bossbunka, 10 Waaagh!</td><td class="ctr">1</td><td class="ctr">2,800</td></tr>
+        <tr><td class="u">Beastboss on Squigosaur</td><td>Commander</td><td>Big Slugga</td><td class="ctr">550 Req + 40 Power</td><td>Mega Bossbunka, 18 Waaagh!</td><td class="ctr">1</td><td class="ctr">2,800</td></tr>
+        <tr><td class="u">Bomb Squig Horde</td><td>Explosive beasts</td><td>Detonates</td><td class="ctr">50 Req + 25 Power</td><td>Beast Snagga Hut</td><td class="ctr">5</td><td class="ctr">600</td></tr>
+        <tr><td class="u">Buzzsnap</td><td>Psyker infantry</td><td>Eyez of Mork</td><td class="ctr">Campaign only</td><td>Mega Bossbunka, 18 Waaagh! (not in skirmish)</td><td class="ctr">1</td><td class="ctr">1,700</td></tr>
+        <tr><td class="u">Deff Dread</td><td>All-purpose walker</td><td>Big Shoota</td><td class="ctr">380 Req + 40 Power</td><td>Scrap &#x27;Eap, 28 Waaagh!</td><td class="ctr">1</td><td class="ctr">5,000</td></tr>
+        <tr><td class="u">Deffkoptas</td><td>Flying infantry</td><td>Rokkit</td><td class="ctr">280 Req + 20 Power</td><td>Scrap &#x27;Eap</td><td class="ctr">3</td><td class="ctr">2,100</td></tr>
+        <tr><td class="u">Flash Gitz</td><td>Anti-armour infantry</td><td>Snazzgun</td><td class="ctr">250 Req + 25 Power</td><td>Boyz Fort, 10 Waaagh!</td><td class="ctr">5</td><td class="ctr">2,500</td></tr>
+        <tr><td class="u">Gorkanaut</td><td>Super-heavy walker</td><td>Mega Shoota</td><td class="ctr">1,000 Req + 120 Power</td><td>70 Waaagh!</td><td class="ctr">1</td><td class="ctr">15,000</td></tr>
+        <tr><td class="u">Gretchin</td><td>Utility infantry</td><td>Grotblasta</td><td class="ctr">50 Req</td><td>Mega Bossbunka</td><td class="ctr">10</td><td class="ctr">600</td></tr>
+        <tr><td class="u">Gunwagon</td><td>All-purpose vehicle</td><td>Kannon</td><td class="ctr">450 Req + 50 Power</td><td>Scrap &#x27;Eap, 40 Waaagh!</td><td class="ctr">1</td><td class="ctr">6,500</td></tr>
+        <tr><td class="u">Meganobz</td><td>Elite infantry</td><td>Kustom Shoota</td><td class="ctr">320 Req + 40 Power</td><td>Boyz Fort, 18 Waaagh!</td><td class="ctr">3</td><td class="ctr">5,400</td></tr>
+        <tr><td class="u">Mekboy</td><td>Utility infantry</td><td>Kustom Mega Slugga</td><td class="ctr">100 Req + 10 Power</td><td>Scrap &#x27;Eap</td><td class="ctr">1</td><td class="ctr">1,000</td></tr>
+        <tr><td class="u">Shoota Boyz</td><td>Light infantry</td><td>Shoota</td><td class="ctr">160 Req</td><td>Mega Bossbunka / Boyz Fort</td><td class="ctr">10</td><td class="ctr">1,200</td></tr>
+        <tr><td class="u">Slugga Boyz</td><td>Melee infantry</td><td>Slugga</td><td class="ctr">160 Req</td><td>Mega Bossbunka / Boyz Fort</td><td class="ctr">10</td><td class="ctr">1,400</td></tr>
+        <tr><td class="u">Squighog Boyz</td><td>Melee infantry</td><td>Stikka</td><td class="ctr">250 Req + 20 Power</td><td>Beast Snagga Hut</td><td class="ctr">3</td><td class="ctr">2,100</td></tr>
+        <tr><td class="u">Squigosaur</td><td>Apex beast</td><td>Melee attack</td><td class="ctr">Campaign only</td><td>Not fieldable in skirmish</td><td class="ctr">1</td><td class="ctr">4,100</td></tr>
+        <tr><td class="u">Stormboyz</td><td>Jump infantry</td><td>Slugga</td><td class="ctr">180 Req + 5 Power</td><td>Boyz Fort</td><td class="ctr">10</td><td class="ctr">2,600</td></tr>
+        <tr><td class="u">Warboss</td><td>Commander</td><td>Kustom Shoota</td><td class="ctr">400 Req + 30 Power</td><td>Mega Bossbunka, 18 Waaagh!</td><td class="ctr">1</td><td class="ctr">3,500</td></tr>
+        <tr><td class="u">Wurrboy</td><td>Psyker infantry</td><td>Eyez of Mork</td><td class="ctr">350 Req + 55 Power</td><td>Beast Snagga Hut, 18 Waaagh!</td><td class="ctr">1</td><td class="ctr">1,700</td></tr>
+      </tbody>
+    </table></div>
+    <p>Community stat database figures (wikitactics, updated 21 December 2026), sorted alphabetically. KING Art has not published an official stat sheet; "Req" is Requisition. Values change with patches — verify in game before acting on a number.</p>
+  </section>
+
+  <section id="patch">
+    <h2>Orks patch changes</h2>
+    <h3>Patch 2 (17 December 2026) — Orks were the focus</h3>
+<ul>
+<li><b>Beast Snagga Boyz</b> — fixed Thump Guns dealing more damage than intended against vehicles and structures; reduced HP and armour; higher experience required for veterancy levels. Community datamine: HP 3,000 → 2,300, armour 3 → 2.</li>
+<li><b>Squighog Riders</b> — increased HP (datamine: 1,500 → 2,100) and increased melee damage against everything except structures.</li>
+<li><b>Stormboyz</b> — reduced Requisition cost (210 → 180), increased HP and melee damage.</li>
+<li><b>Meganobz</b> — increased HP; added an Invulnerable Save (datamine: 15%).</li>
+<li><b>Deff Dread</b> — increased HP (4,000 → 5,000) and melee damage, reduced Requisition cost (430 → 380), increased Big Shoota and Kustom Mega-Blasta damage.</li>
+<li><b>Gorkanaut</b> — increased HP, melee damage and Mega Shoota ranged damage.</li>
+<li><b>Wurrboy</b> — increased Requisition and Power costs (datamine: 200/30 → 350/55).</li>
+<li><b>Gorgutz / Warboss</b> — Shokk Rifle rebalanced to match its tooltip (much lower overall damage, more against vehicles and monsters, less against structures); Kustom Mega-Blasta damage increased, especially against vehicles and structures.</li>
+<li><b>Beast Snagga Hut</b> — increased Requisition and Power cost (datamine: 100/5 → 130/15).</li>
+</ul>
+<p>Not itemised in the official notes but found in the patch 2 game files by community datamines: Deffkoptas 300 → 280 Requisition and Gunwagon 500 → 450 Requisition.</p>
+
   </section>
 
   <section>
@@ -154,6 +206,9 @@ footer p{margin-bottom:8px;font-size:13px}
     <div class="faq"><h3>How many Ork units are in Dawn of War 4?</h3><p>22 Ork units and commanders are confirmed by name, including the psykers Wurrboy and Buzzsnap. That makes the Orks the largest roster among the four launch armies.</p></div>
 <div class="faq"><h3>What is the Waaagh! mechanic?</h3><p>A meter that fills from combat, kills and captures. When full it can be triggered for a temporary global buff to Ork attack speed, movement speed and damage.</p></div>
 <div class="faq"><h3>Which Ork unit is best for beginners?</h3><p>Boyz with Choppas and Slugga Boyz are cheap and easy to replace. The Beastboss is the commander most openers build towards.</p></div>
+<div class="faq"><h3>How much do Ork units cost in Dawn of War 4?</h3><p>Gretchin 50 Requisition; Slugga Boyz and Shoota Boyz 160; Stormboyz 180 + 5 Power; Beast Snagga Boyz 150 + 15 Power. Many units are also gated behind Waaagh!: Flash Gitz 10, Meganobz 18, Warboss 18, Wurrboy 18, Deff Dread 28, Gunwagon 40, Gorkanaut 70.</p></div>
+<div class="faq"><h3>What changed for Orks in Patch 2?</h3><p>Beast Snagga Boyz were nerfed (lower HP and armour, higher veterancy requirements, Thump Guns fixed against vehicles and structures) and the Beast Snagga Hut now costs 130 Requisition + 15 Power (was 100 + 5). Squighog Boyz, Stormboyz, Meganobz, Deff Dread and Gorkanaut were buffed; Stormboyz cost 180 Requisition and Meganobz gained an invulnerable save. Wurrboy went up to 350 Requisition + 55 Power.</p></div>
+<div class="faq"><h3>What is the best Ork build order after Patch 2?</h3><p>Open Boyz Fort (150 Requisition, no Power) into Stormboyz (180 Requisition), then Meganobz once you reach 18 Waaagh!, and add a Beast Snagga Hut or a Deff Dread depending on what the enemy builds. Hut-first Beast Snagga openings still work but cost more Power than before.</p></div>
   </section>
 
 
@@ -161,7 +216,7 @@ footer p{margin-bottom:8px;font-size:13px}
 
 <footer>
   <div class="wrap">
-    <p><b>Sources:</b> KING Art faction deep dives and Steam announcements, <a href="https://www.wargamer.com/warhammer-40k-dawn-of-war-4/units" rel="nofollow noopener" target="_blank">Wargamer unit roster</a>, <a href="https://gamewatcher.com/warhammer-40k-dawn-of-war-4/units/canoptek-scarabs" rel="nofollow noopener" target="_blank">GameWatcher unit pages</a>, <a href="https://dawnofwar4.mgn.gg/units-list" rel="nofollow noopener" target="_blank">MGN unit list</a> and <a href="https://dow4builds.win/" rel="nofollow noopener" target="_blank">DoW4Builds</a> (build orders). Data checked 18 December 2026.</p>
+    <p><b>Sources:</b> KING Art official announcements and Steam patch notes (Patch 1, 10 Dec; Patch 2, 17 Dec; 18 Dec development update; 22 Dec message), <a href="https://www.wargamer.com/warhammer-40k-dawn-of-war-4/units" rel="nofollow noopener" target="_blank">Wargamer unit roster</a>, <a href="https://gamewatcher.com/warhammer-40k-dawn-of-war-4/units/canoptek-scarabs" rel="nofollow noopener" target="_blank">GameWatcher unit pages</a>, <a href="https://dawnofwar4.mgn.gg/units-list" rel="nofollow noopener" target="_blank">MGN unit list</a>, the <a href="https://dawnofwar4.wikitactics.com/units" rel="nofollow noopener" target="_blank">Wikitactics community stat database</a> (costs, HP and build requirements, updated 21 December 2026) and <a href="https://outputlag.com/guides/dawn-of-war-4-build-orders/" rel="nofollow noopener" target="_blank">OutputLag</a> plus <a href="https://dow4builds.win/" rel="nofollow noopener" target="_blank">DoW4Builds</a> (build orders). Data checked 27 December 2026.</p>
     <p class="legal-links"><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></p>
     <p class="disclaimer">Unofficial fan resource. Warhammer 40,000 and Dawn of War are trademarks of their respective owners; this site is not affiliated with KING Art, Deep Silver, Games Workshop or Sega. Facts and figures come from public announcements and community sources, and may change with patches. No liability is accepted for decisions made based on this page.</p>
   </div>
