@@ -42,6 +42,10 @@ a{color:var(--accent)}
 #q{width:100%;padding:11px 13px;font-size:15px;font-family:inherit;border:1px solid var(--line);border-radius:9px}
 .count{font-size:13px;color:var(--muted);margin-top:8px}
 table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0 18px;background:var(--card)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0 18px}
+.tw table{margin:0;min-width:560px}
+.steps td:first-child{white-space:nowrap;font-weight:600;color:var(--ink)}
+.lead-ans{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:9px;padding:12px 14px;margin:0 0 10px;font-size:14.5px;color:var(--ink)}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:#f5f4ef;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:600;white-space:nowrap}
 td.ctr{white-space:nowrap;color:var(--muted);font-size:13px}
@@ -62,7 +66,7 @@ footer p{margin-bottom:8px;font-size:13px}
 
 
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many Necron units are in Dawn of War 4?", "acceptedAnswer": {"@type": "Answer", "text": "15 Necron units and commanders are confirmed by name, each with a published Dominion cost."}}, {"@type": "Question", "name": "How much do Necrons cost?", "acceptedAnswer": {"@type": "Answer", "text": "Published Dominion costs run from 6 (Canoptek Scarabs) up to 150 (C'tan Shard of the Void Dragon). The full table is above."}}, {"@type": "Question", "name": "What does the Monolith do?", "acceptedAnswer": {"@type": "Answer", "text": "It is the Necrons' 120 Dominion super-heavy construct, carrying an Eternity Gate and the Particle Whip."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many Necron units are in Dawn of War 4?", "acceptedAnswer": {"@type": "Answer", "text": "15 Necron units and commanders are confirmed by name, each with a published Dominion cost."}}, {"@type": "Question", "name": "How much do Necrons cost?", "acceptedAnswer": {"@type": "Answer", "text": "Published Dominion costs run from 6 (Canoptek Scarabs) up to 150 (C'tan Shard of the Void Dragon). The full table is above."}}, {"@type": "Question", "name": "What does the Monolith do?", "acceptedAnswer": {"@type": "Answer", "text": "It is the Necrons' 120 Dominion super-heavy construct, carrying an Eternity Gate and the Particle Whip."}}, {"@type": "Question", "name": "What is the cheapest Necron unit in Dawn of War 4?", "acceptedAnswer": {"@type": "Answer", "text": "Canoptek Scarabs at 6 Dominion. Necron Warriors cost 12, Immortals 20, Deathmarks 30, Skorpekh Destroyers 40, Triarch Stalker and Chronomancer 45, Lychguards 50, Canoptek Wraiths 55, Lokhust Heavy Destroyer and Skorpekh Lord 60, Canoptek Doomstalker 110, Monolith 120 and the C'tan Shard 150."}}, {"@type": "Question", "name": "What changed for Necrons in Patch 2?", "acceptedAnswer": {"@type": "Answer", "text": "Canoptek Wraiths lost some invulnerable save, Deathmarks deal less ranged damage but are more accurate, and Necron Dominion income was fixed upward on ten 4- and 6-player maps where it was lower than intended (and reduced slightly on Shattered Edifice, 4 players)."}}, {"@type": "Question", "name": "How do Necrons make Dominion in Dawn of War 4?", "acceptedAnswer": {"@type": "Answer", "text": "Dominion comes mainly from how much of the map your Power Matrix covers, and every Necron structure must be placed inside the Matrix. Community testing puts the income cap at roughly 100 Dominion, with returns dropping once the Matrix covers about half the map."}}]}</script>
 </head>
 <body>
 
@@ -88,7 +92,7 @@ footer p{margin-bottom:8px;font-size:13px}
   <p class="lede">All 15 Necron units and commanders in Dawn of War 4 — with the Dominion costs that have been published so far.</p>
 
   <div class="fresh">
-    <div><b>Data checked 18 December 2026.</b> Compiled from KING Art's faction deep dives, Wargamer's roster, GameWatcher unit pages and MGN's unit list. Balances change with patches.</div>
+    <div><b>Data checked 27 December 2026.</b> Roster compiled from KING Art's faction deep dives, Wargamer, GameWatcher and MGN (checked 18 December 2026). Costs, HP and build requirements from the community stat database at wikitactics (updated 21 December 2026). Patch changes from KING Art's official Patch 1 and Patch 2 notes.</div>
   </div>
 
   <section>
@@ -113,6 +117,42 @@ footer p{margin-bottom:8px;font-size:13px}
         <tr><td class="u">Skorpekh Lord</td><td class="ctr">Commander</td><td>Leader unit</td><td class="ctr">60</td></tr>
       </tbody>
     </table>
+  </section>
+
+  <section id="stats">
+    <h2>Necrons unit costs, stats and requirements</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Unit</th><th>Role</th><th>Primary weapon</th><th>Cost</th><th>Requires</th><th>Squad</th><th>HP</th></tr></thead>
+      <tbody>
+        <tr><td class="u">C&#x27;tan Shard of the Void Dragon</td><td>Flying monster</td><td>Spear of the Void Dragon</td><td class="ctr">150 Dominion</td><td>Tomb Citadel IV</td><td class="ctr">1</td><td class="ctr">10,000</td></tr>
+        <tr><td class="u">Canoptek Doomstalker</td><td>Anti-armour construct</td><td>Doomsday Blaster</td><td class="ctr">110 Dominion</td><td>Canoptek Foundry (Citadel IV)</td><td class="ctr">1</td><td class="ctr">4,000</td></tr>
+        <tr><td class="u">Canoptek Scarabs</td><td>Light constructs</td><td>Claws</td><td class="ctr">6 Dominion</td><td>Tomb Citadel / Canoptek Foundry</td><td class="ctr">3</td><td class="ctr">1,050</td></tr>
+        <tr><td class="u">Canoptek Spyder</td><td>Utility construct</td><td>Claws</td><td class="ctr">25 Dominion</td><td>Canoptek Foundry</td><td class="ctr">1</td><td class="ctr">1,500</td></tr>
+        <tr><td class="u">Canoptek Wraiths</td><td>Melee constructs</td><td>Claws</td><td class="ctr">55 Dominion</td><td>Canoptek Foundry (Citadel II+)</td><td class="ctr">3</td><td class="ctr">2,400</td></tr>
+        <tr><td class="u">Chronomancer</td><td>Commander</td><td>Aeonstave</td><td class="ctr">45 Dominion</td><td>Tomb Citadel I+</td><td class="ctr">1</td><td class="ctr">2,000</td></tr>
+        <tr><td class="u">Deathmarks</td><td>Sniper infantry</td><td>Synaptic Disintegrator</td><td class="ctr">30 Dominion</td><td>Tomb Citadel II+</td><td class="ctr">5</td><td class="ctr">1,000</td></tr>
+        <tr><td class="u">Immortals</td><td>All-purpose infantry</td><td>Gauss Blaster</td><td class="ctr">20 Dominion</td><td>Tomb Citadel II+</td><td class="ctr">5</td><td class="ctr">2,000</td></tr>
+        <tr><td class="u">Lokhust Heavy Destroyer</td><td>Elite infantry</td><td>Enmitic Exterminator</td><td class="ctr">60 Dominion</td><td>Destroyer Crypt (Citadel III+)</td><td class="ctr">1</td><td class="ctr">2,000</td></tr>
+        <tr><td class="u">Lychguards</td><td>Elite infantry</td><td>Hyperphase Sword</td><td class="ctr">50 Dominion</td><td>Tomb Citadel III+</td><td class="ctr">5</td><td class="ctr">2,750</td></tr>
+        <tr><td class="u">Monolith</td><td>Super-heavy construct</td><td>Particle Whip</td><td class="ctr">120 Dominion</td><td>Tomb Citadel IV</td><td class="ctr">1</td><td class="ctr">7,000</td></tr>
+        <tr><td class="u">Necron Warriors</td><td>All-purpose infantry</td><td>Gauss Flayers</td><td class="ctr">12 Dominion</td><td>Tomb Citadel I+</td><td class="ctr">10</td><td class="ctr">2,100</td></tr>
+        <tr><td class="u">Skorpekh Destroyers</td><td>Melee infantry</td><td>Hyperphase Threshers</td><td class="ctr">40 Dominion</td><td>Destroyer Crypt</td><td class="ctr">3</td><td class="ctr">2,550</td></tr>
+        <tr><td class="u">Skorpekh Lord</td><td>Commander</td><td>Enmitic Annihilator</td><td class="ctr">60 Dominion</td><td>Tomb Citadel I+</td><td class="ctr">1</td><td class="ctr">2,200</td></tr>
+        <tr><td class="u">Triarch Stalker</td><td>All-purpose walker</td><td>Heat Ray</td><td class="ctr">45 Dominion</td><td>Tomb Citadel II+</td><td class="ctr">1</td><td class="ctr">3,000</td></tr>
+      </tbody>
+    </table></div>
+    <p>Community stat database figures (wikitactics, updated 21 December 2026), sorted alphabetically. KING Art has not published an official stat sheet; "Req" is Requisition. Values change with patches — verify in game before acting on a number.</p>
+  </section>
+
+  <section id="patch">
+    <h2>Necrons patch changes</h2>
+    <h3>Patch 2 (17 December 2026) — small nerfs and Dominion fixes</h3>
+<ul>
+<li><b>Canoptek Wraiths</b> — reduced Invulnerable Save.</li>
+<li><b>Deathmarks</b> — reduced ranged damage, increased accuracy.</li>
+<li><b>Necron Dominion income</b> — fixed income being lower than intended on Ruin's Promise, Silent Desolation, Factory Assault, Machine District, Hivehold, Bad Zones, Cold Haven and Shattered Edifice (4 players) and Scarred Land and Labyrinth of Steel (6 players); slightly reduced Dominion income on Shattered Edifice (4 players) to match similar maps.</li>
+</ul>
+
   </section>
 
   <section>
@@ -147,6 +187,9 @@ footer p{margin-bottom:8px;font-size:13px}
     <div class="faq"><h3>How many Necron units are in Dawn of War 4?</h3><p>15 Necron units and commanders are confirmed by name, each with a published Dominion cost.</p></div>
 <div class="faq"><h3>How much do Necrons cost?</h3><p>Published Dominion costs run from 6 (Canoptek Scarabs) up to 150 (C&#x27;tan Shard of the Void Dragon). The full table is above.</p></div>
 <div class="faq"><h3>What does the Monolith do?</h3><p>It is the Necrons&#x27; 120 Dominion super-heavy construct, carrying an Eternity Gate and the Particle Whip.</p></div>
+<div class="faq"><h3>What is the cheapest Necron unit in Dawn of War 4?</h3><p>Canoptek Scarabs at 6 Dominion. Necron Warriors cost 12, Immortals 20, Deathmarks 30, Skorpekh Destroyers 40, Triarch Stalker and Chronomancer 45, Lychguards 50, Canoptek Wraiths 55, Lokhust Heavy Destroyer and Skorpekh Lord 60, Canoptek Doomstalker 110, Monolith 120 and the C&#x27;tan Shard 150.</p></div>
+<div class="faq"><h3>What changed for Necrons in Patch 2?</h3><p>Canoptek Wraiths lost some invulnerable save, Deathmarks deal less ranged damage but are more accurate, and Necron Dominion income was fixed upward on ten 4- and 6-player maps where it was lower than intended (and reduced slightly on Shattered Edifice, 4 players).</p></div>
+<div class="faq"><h3>How do Necrons make Dominion in Dawn of War 4?</h3><p>Dominion comes mainly from how much of the map your Power Matrix covers, and every Necron structure must be placed inside the Matrix. Community testing puts the income cap at roughly 100 Dominion, with returns dropping once the Matrix covers about half the map.</p></div>
   </section>
 
 
@@ -154,7 +197,7 @@ footer p{margin-bottom:8px;font-size:13px}
 
 <footer>
   <div class="wrap">
-    <p><b>Sources:</b> KING Art faction deep dives and Steam announcements, <a href="https://www.wargamer.com/warhammer-40k-dawn-of-war-4/units" rel="nofollow noopener" target="_blank">Wargamer unit roster</a>, <a href="https://gamewatcher.com/warhammer-40k-dawn-of-war-4/units/canoptek-scarabs" rel="nofollow noopener" target="_blank">GameWatcher unit pages</a>, <a href="https://dawnofwar4.mgn.gg/units-list" rel="nofollow noopener" target="_blank">MGN unit list</a> and <a href="https://dow4builds.win/" rel="nofollow noopener" target="_blank">DoW4Builds</a> (build orders). Data checked 18 December 2026.</p>
+    <p><b>Sources:</b> KING Art official announcements and Steam patch notes (Patch 1, 10 Dec; Patch 2, 17 Dec; 18 Dec development update; 22 Dec message), <a href="https://www.wargamer.com/warhammer-40k-dawn-of-war-4/units" rel="nofollow noopener" target="_blank">Wargamer unit roster</a>, <a href="https://gamewatcher.com/warhammer-40k-dawn-of-war-4/units/canoptek-scarabs" rel="nofollow noopener" target="_blank">GameWatcher unit pages</a>, <a href="https://dawnofwar4.mgn.gg/units-list" rel="nofollow noopener" target="_blank">MGN unit list</a>, the <a href="https://dawnofwar4.wikitactics.com/units" rel="nofollow noopener" target="_blank">Wikitactics community stat database</a> (costs, HP and build requirements, updated 21 December 2026) and <a href="https://outputlag.com/guides/dawn-of-war-4-build-orders/" rel="nofollow noopener" target="_blank">OutputLag</a> plus <a href="https://dow4builds.win/" rel="nofollow noopener" target="_blank">DoW4Builds</a> (build orders). Data checked 27 December 2026.</p>
     <p class="legal-links"><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></p>
     <p class="disclaimer">Unofficial fan resource. Warhammer 40,000 and Dawn of War are trademarks of their respective owners; this site is not affiliated with KING Art, Deep Silver, Games Workshop or Sega. Facts and figures come from public announcements and community sources, and may change with patches. No liability is accepted for decisions made based on this page.</p>
   </div>
