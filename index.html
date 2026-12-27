@@ -43,6 +43,10 @@ a{color:var(--accent)}
 #q{width:100%;padding:11px 13px;font-size:15px;font-family:inherit;border:1px solid var(--line);border-radius:9px}
 .count{font-size:13px;color:var(--muted);margin-top:8px}
 table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0 18px;background:var(--card)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0 18px}
+.tw table{margin:0;min-width:560px}
+.steps td:first-child{white-space:nowrap;font-weight:600;color:var(--ink)}
+.lead-ans{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:9px;padding:12px 14px;margin:0 0 10px;font-size:14.5px;color:var(--ink)}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:#f5f4ef;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:600;white-space:nowrap}
 td.ctr{white-space:nowrap;color:var(--muted);font-size:13px}
@@ -64,7 +68,7 @@ footer p{margin-bottom:8px;font-size:13px}
 
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Dawn of War 4 Units", "url": "https://dow4-units.395632882.workers.dev/", "description": "Every Dawn of War 4 unit by faction: Space Marines, Orks, Necrons and Adeptus Mechanicus. Filterable roster with unit types, roles and confirmed stats.", "inLanguage": "en"}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many units are in Dawn of War 4?", "acceptedAnswer": {"@type": "Answer", "text": "More than 100 units and buildings in total across four armies (KING Art's official figure). 70 combat units and commanders are confirmed by name and listed above."}}, {"@type": "Question", "name": "Which faction has the most units?", "acceptedAnswer": {"@type": "Answer", "text": "The Orks, with 22 confirmed units and commanders. Space Marines have 19, Necrons 15 and Adeptus Mechanicus 14."}}, {"@type": "Question", "name": "What are the four launch factions?", "acceptedAnswer": {"@type": "Answer", "text": "Space Marines (Blood Ravens and Dark Angels chapters), Orks, Necrons and Adeptus Mechanicus."}}, {"@type": "Question", "name": "Are the unit stats in the game final?", "acceptedAnswer": {"@type": "Answer", "text": "No master stat sheet was published ahead of launch, so numbers here are those confirmed from public sources. Treat them as partial and expect patch changes."}}, {"@type": "Question", "name": "What unit stats are published for Dawn of War 4?", "acceptedAnswer": {"@type": "Answer", "text": "Necron Dominion costs are the main numeric costs that have been published — see the Necron unit list. HP and DPS numbers are not in an official stat sheet; check in-game tooltips and patch notes. The Ork, Space Marine and Adeptus Mechanicus pages cover roles and unit types."}}, {"@type": "Question", "name": "How do you group units in Dawn of War 4?", "acceptedAnswer": {"@type": "Answer", "text": "You can multi-select squads and assign them to control groups in-game. On this site the roster can be filtered by faction, and units are grouped by type — infantry, walkers and vehicles, constructs, commanders, monsters and reserves. See the build order page for which units common openers build toward."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many units are in Dawn of War 4?", "acceptedAnswer": {"@type": "Answer", "text": "More than 100 units and buildings in total across four armies (KING Art's official figure). 70 combat units and commanders are confirmed by name and listed above."}}, {"@type": "Question", "name": "Which faction has the most units?", "acceptedAnswer": {"@type": "Answer", "text": "The Orks, with 22 confirmed units and commanders. Space Marines have 19, Necrons 15 and Adeptus Mechanicus 14."}}, {"@type": "Question", "name": "What are the four launch factions?", "acceptedAnswer": {"@type": "Answer", "text": "Space Marines (Blood Ravens and Dark Angels chapters), Orks, Necrons and Adeptus Mechanicus."}}, {"@type": "Question", "name": "Are the unit stats in the game final?", "acceptedAnswer": {"@type": "Answer", "text": "No. KING Art has not published an official stat sheet, and Patch 1 (10 December) and Patch 2 (17 December) both changed unit numbers. The costs and HP on this site are a community-database snapshot (wikitactics, 21 December 2026) with official patch changes noted; verify in-game before acting on a number."}}, {"@type": "Question", "name": "What unit stats are published for Dawn of War 4?", "acceptedAnswer": {"@type": "Answer", "text": "Costs (Requisition + Power, or Dominion for Necrons), build requirements, squad size and HP for every recruitable unit — listed per faction on the Space Marine, Ork, Necron and Adeptus Mechanicus unit pages. The community database also tracks armour, speed and damage multipliers."}}, {"@type": "Question", "name": "What is the cheapest unit in Dawn of War 4?", "acceptedAnswer": {"@type": "Answer", "text": "Gretchin (Orks) at 50 Requisition and Canoptek Scarabs (Necrons) at 6 Dominion are the cheapest units in the game. Among line squads, Skitarii Rangers and Vanguards cost 100 Requisition, Ork Boyz 160, Necron Warriors 12 Dominion and Space Marine Intercessors 400."}}, {"@type": "Question", "name": "How do you group units in Dawn of War 4?", "acceptedAnswer": {"@type": "Answer", "text": "You can multi-select squads and assign them to control groups in-game (Ctrl + number). On this site the roster can be filtered by faction, and units are grouped by type — line infantry, melee and jump infantry, ranged specialists, walkers, vehicles, constructs, commanders and monsters. See the build order page for which units common openers build toward."}}]}</script>
 </head>
 <body>
 
@@ -89,9 +93,9 @@ footer p{margin-bottom:8px;font-size:13px}
   <p class="lede">The full Dawn of War 4 unit roster: 70 squads, vehicles, walkers, constructs and commanders across the four launch armies. Filter by faction or search below.</p>
 
   <div class="fresh">
-    <div><b>Data checked 18 December 2026.</b> Compiled from KING Art's faction deep dives and Steam announcements, Wargamer's roster, GameWatcher unit pages and MGN's unit list. Balances change with patches — verify before acting.</div>
+    <div><b>Data checked 27 December 2026.</b> Roster names from KING Art's faction deep dives and Steam announcements, Wargamer's roster, GameWatcher unit pages and MGN's unit list. Costs, HP and build requirements from the community stat database at wikitactics (updated 21 December 2026). Patch changes from KING Art's official Patch 1 and Patch 2 notes. Balances change with patches — verify before acting.</div>
   </div>
-  <div style="background:#fff;border:1px solid #e2e2dc;border-left:3px solid #c8402e;border-radius:9px;padding:12px 14px;margin-top:10px;font-size:14px;color:#5f5e5a"><b style="color:#1a1a1a">Patch 2 (17 Dec 2026):</b> balance changes focused on the Orks and Walker units, plus gameplay and stability fixes, quality-of-life improvements, and 100+ new Space Marine decals in the editor. Individual unit notes here were compiled before Patch 2 — verify before acting.<br><b>22 Dec 2026 — KING Art end-of-year message:</b> 22M+ battles played since launch; Necrons hold the highest multiplayer win rate (55.5%); the first free content drop of 2027 is <b>Crusade Mode</b> (early 2027), with pings, spectator mode, replays and new maps before it. <a href="/patch-notes/">See the roadmap →</a></div>
+  <div style="background:#fff;border:1px solid #e2e2dc;border-left:3px solid #c8402e;border-radius:9px;padding:12px 14px;margin-top:10px;font-size:14px;color:#5f5e5a"><b style="color:#1a1a1a">Patch 2 (17 Dec 2026):</b> balance changes focused on the Orks and Walker units, plus gameplay and stability fixes, quality-of-life improvements, and 100+ new Space Marine decals in the editor. Per-unit changes are listed on each faction page.<br><b>22 Dec 2026 — KING Art end-of-year message:</b> 22M+ battles played since launch; Necrons hold the highest multiplayer win rate (55.5%); the first free content drop of 2027 is <b>Crusade Mode</b> (early 2027), with pings, spectator mode, replays and new maps before it. <a href="/patch-notes/">See the roadmap →</a></div>
 
   <div class="stats">
     <div class="stat"><b>4</b><span>launch armies: Space Marines, Orks, Necrons, Adeptus Mechanicus</span></div>
@@ -192,30 +196,62 @@ footer p{margin-bottom:8px;font-size:13px}
         <tr data-f="Adeptus Mechanicus" data-k="skitarii marshal commander "><td class="u">Skitarii Marshal</td><td class="ctr">Adeptus Mechanicus</td><td class="ctr">Commander</td><td></td><td class="ctr">—</td></tr>
       </tbody>
     </table>
-    <p>Dominion costs are shown only for Necrons, the one faction whose unit costs have been published. No faction-wide numeric stat sheet has been released for the other three armies.</p>
+    <p>Costs are in <b>Requisition</b> and <b>Power</b> for Space Marines, Orks and Adeptus Mechanicus, and in <b>Dominion</b> for Necrons. KING Art has not published an official stat sheet — full per-unit costs, HP and build requirements for every faction are on the faction pages, taken from the community database at wikitactics (updated 21 December 2026).</p>
+  </section>
+
+  <section id="factions">
+    <h2>Dawn of War 4 factions compared</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Faction</th><th>Units in stat database</th><th>Economy</th><th>Pick rate</th><th>Win rate</th><th>Signature mechanic</th></tr></thead>
+      <tbody>
+        <tr><td class="u"><a href="/space-marines/">Space Marines</a></td><td class="ctr">18</td><td>Requisition + Power</td><td class="ctr">41.5%</td><td class="ctr">50.5%</td><td>Elite squads with energy shields; orbital reserves and Drop Pods; Thunderhawk relay</td></tr>
+        <tr><td class="u"><a href="/orks/">Orks</a></td><td class="ctr">20</td><td>Requisition + Power + Waaagh!</td><td class="ctr">19.3%</td><td class="ctr">44.5%</td><td>Cheapest units; Waaagh! meter; build anywhere; infantry can put up buildings</td></tr>
+        <tr><td class="u"><a href="/necrons/">Necrons</a></td><td class="ctr">15</td><td>Dominion</td><td class="ctr">21.9%</td><td class="ctr">55.5%</td><td>Energy matrix (Power Matrix) regeneration and revival; Dominion income scales with map coverage</td></tr>
+        <tr><td class="u"><a href="/adeptus-mechanicus/">Adeptus Mechanicus</a></td><td class="ctr">15</td><td>Requisition + Power</td><td class="ctr">17.3%</td><td class="ctr">48.0%</td><td>Noosphere network of linked nodes; long-range firepower; Knight Castellan via Drop Keep</td></tr>
+      </tbody>
+    </table></div>
+    <p>Pick and win rates are KING Art's official multiplayer figures from launch to Patch 2 (22 December 2026). KING Art notes that Necrons perform best in mid-length battles, Adeptus Mechanicus in longer ones, and that Ork win rates fall as battles go on while Space Marine win rates stay consistent.</p>
+
+    <h3>Unit costs at a glance</h3>
+    <div class="tw"><table>
+      <thead><tr><th>Faction</th><th>Cheapest unit</th><th>Basic line squad</th><th>Most expensive unit</th></tr></thead>
+      <tbody>
+        <tr><td class="u">Space Marines</td><td>Infiltrator Squad — 350 Req</td><td>Intercessor Squad — 400 Req</td><td>Repulsor Executioner — 700 Req + 85 Power</td></tr>
+        <tr><td class="u">Orks</td><td>Gretchin — 50 Req</td><td>Slugga Boyz / Shoota Boyz — 160 Req</td><td>Gorkanaut — 1,000 Req + 120 Power (70 Waaagh!)</td></tr>
+        <tr><td class="u">Necrons</td><td>Canoptek Scarabs — 6 Dominion</td><td>Necron Warriors — 12 Dominion</td><td>C'tan Shard of the Void Dragon — 150 Dominion</td></tr>
+        <tr><td class="u">Adeptus Mechanicus</td><td>Skitarii Rangers / Vanguards — 100 Req</td><td>Skitarii Rangers / Vanguards — 100 Req</td><td>Knight Castellan — 1,000 Req + 380 Power</td></tr>
+      </tbody>
+    </table></div>
   </section>
 
   <section>
     <h2>Unit types in Dawn of War 4</h2>
-    <ul>
-      <li><b>Infantry</b> — line squads (Intercessors, Necron Warriors, Skitarii), plus dedicated melee, sniper, jump and elite variants.</li>
-      <li><b>Walkers and vehicles</b> — Invictor Warsuit, Redemptor Dreadnought, Deff Dread, Gorkanaut, Onager Dunecrawler, Monolith and others.</li>
-      <li><b>Constructs</b> — Necron Canoptek machines and super-heavy constructs.</li>
-      <li><b>Commanders</b> — leaders and heroes such as Phobos Captain, Warboss, Chronomancer, Skorpekh Lord and Tech-Priest.</li>
-      <li><b>Reserves entries</b> — Space Marine Drop Pod; arrives from orbit with reserves.</li>
-      <li><b>Monsters</b> — C'tan Shard of the Void Dragon, a flying monster.</li>
-    </ul>
+    <div class="tw"><table>
+      <thead><tr><th>Type</th><th>What it covers</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td class="u">Line infantry</td><td>Cheap, upgradeable squads that capture points and form the backbone of every army</td><td>Intercessor Squad, Necron Warriors, Immortals, Skitarii Rangers, Slugga Boyz, Shoota Boyz</td></tr>
+        <tr><td class="u">Melee and jump infantry</td><td>Fast or durable squads that close distance and break ranged lines</td><td>Assault Intercessor Squad, Bladeguard Veterans, Stormboyz, Squighog Boyz, Skorpekh Destroyers, Sicarian Ruststalkers</td></tr>
+        <tr><td class="u">Ranged specialists</td><td>Snipers and anti-armour squads with a narrow job against one target type</td><td>Eliminator Squad, Deathmarks, Eradicator Squad, Flash Gitz, Kataphron Breachers</td></tr>
+        <tr><td class="u">Walkers</td><td>Armoured single models that trade fire and soak anti-infantry damage</td><td>Redemptor Dreadnought, Invictor Warsuit, Deff Dread, Triarch Stalker, Onager Dunecrawler, Ironstrider Ballistarius, Kastelan Robots</td></tr>
+        <tr><td class="u">Vehicles</td><td>Heavy armour and super-heavies that anchor a late push</td><td>Gladiator Reaper, Gladiator Valiant, Repulsor Executioner, Gunwagon, Monolith, Skorpius Disintegrator, Knight Castellan</td></tr>
+        <tr><td class="u">Constructs</td><td>Necron Canoptek machines and AdMech robot maniples — cheap, expendable or support-focused</td><td>Canoptek Scarabs, Canoptek Spyder, Canoptek Wraiths, Canoptek Doomstalker, Kastelan Robots</td></tr>
+        <tr><td class="u">Commanders</td><td>Leaders with abilities and buffs; most factions can field one of each type at a time</td><td>Captain (Cyrus), Chaplain, Chief Librarian, Company Master, Warboss, Beastboss, Chronomancer, Skorpekh Lord, Technoarcheologist</td></tr>
+        <tr><td class="u">Explosive beasts and psyker infantry</td><td>Ork utility entries: walking bombs and Waaagh!-gated psykers</td><td>Bomb Squig Horde, Wurrboy, Buzzsnap</td></tr>
+        <tr><td class="u">Monsters and super-heavies</td><td>Game-ending centerpieces</td><td>C'tan Shard of the Void Dragon, Gorkanaut, Monolith, Knight Castellan</td></tr>
+      </tbody>
+    </table></div>
   </section>
 
   <section id="stats">
     <h2>Dawn of War 4 unit stats and how units are grouped</h2>
-    <p>If you are comparing units, the details that are actually public fall into three buckets:</p>
+    <p>KING Art has not released an official stat sheet. What is public falls into three buckets:</p>
     <ul>
-      <li><b>Costs</b> — Necron Dominion costs are published and listed in the roster above. For the other three factions no complete cost sheet has been released, so we don't print numbers we can't source.</li>
-      <li><b>Roles</b> — every unit above has its type (infantry, walker/vehicle, construct, commander, monster, reserves) and role notes from KING Art's faction deep dives and Steam announcements.</li>
-      <li><b>HP / DPS</b> — no official stat sheet was published ahead of launch; in-game tooltips and community databases are where to check per-patch numbers. Our <a href="/patch-notes/">patch notes</a> page logs what changed in Patch 1 and Patch 2.</li>
+      <li><b>Costs, HP and build requirements</b> — the community database at wikitactics (updated 21 December 2026) tracks every recruitable unit: cost in Requisition and Power (or Dominion), which building unlocks it, squad size and HP. Each faction page reproduces that table next to the roster. Treat it as a player-compiled snapshot, not a KING Art sheet.</li>
+      <li><b>Roles and weapons</b> — unit type and primary weapon for every unit, from the same database and KING Art's faction deep dives.</li>
+      <li><b>Patch-adjusted values</b> — where Patch 1 (10 December) or Patch 2 (17 December) changed a unit, the change is listed on the faction page and in the <a href="/patch-notes/">patch notes</a>. Some patch numbers come from community datamines because the official notes describe changes without figures.</li>
     </ul>
-    <p><b>Grouping units:</b> in-game you can select several squads and assign them to a control group (check your key bindings). On this site, units are grouped two ways — by faction (<a href="/space-marines/">Space Marines</a>, <a href="/orks/">Orks</a>, <a href="/necrons/">Necrons</a>, <a href="/adeptus-mechanicus/">Adeptus Mechanicus</a>) and by type (infantry, walkers &amp; vehicles, constructs, commanders, monsters, reserves). Use the faction buttons and search above to filter the roster.</p>
+    <p><b>Grouping units by role:</b> the four armies share the same role skeleton — a cheap line squad for map control, dedicated melee, a sniper or anti-armour specialist, walkers and vehicles for the mid game, and a commander. Space Marines pay more per squad and get energy shields; Orks pay the least and gate their best units behind the Waaagh! meter; Necrons spend only Dominion and revive on their Power Matrix; Adeptus Mechanicus ties discounts and unlocks to Noosphere network levels.</p>
+    <p><b>Grouping units in-game:</b> select several squads and assign them to a control group with Ctrl + number, then recall with the number key. Shift-queue capture orders at the start of a match and right-click a squad's reinforce button to turn on auto-reinforce. On this site, units are grouped by faction (<a href="/space-marines/">Space Marines</a>, <a href="/orks/">Orks</a>, <a href="/necrons/">Necrons</a>, <a href="/adeptus-mechanicus/">Adeptus Mechanicus</a>), by type (the table above) and by role in the roster filter.</p>
   </section>
 
   <section>
@@ -246,15 +282,19 @@ footer p{margin-bottom:8px;font-size:13px}
     </div>
     <div class="faq">
       <h3>Are the unit stats in the game final?</h3>
-      <p>No master stat sheet was published ahead of launch, so numbers here are those confirmed from public sources. Treat them as partial and expect patch changes.</p>
+      <p>No. KING Art has not published an official stat sheet, and Patch 1 (10 December) and Patch 2 (17 December) both changed unit numbers. The costs and HP on this site are a community-database snapshot (wikitactics, 21 December 2026) with official patch changes noted; verify in-game before acting on a number.</p>
     </div>
     <div class="faq">
       <h3>What unit stats are published for Dawn of War 4?</h3>
-      <p>Necron Dominion costs are the main numeric costs that have been published — see <a href="/necrons/">the Necron unit list</a>. HP and DPS numbers are not in an official stat sheet; check in-game tooltips and <a href="/patch-notes/">patch notes</a>. The <a href="/orks/">Ork</a>, <a href="/space-marines/">Space Marine</a> and <a href="/adeptus-mechanicus/">Adeptus Mechanicus</a> pages cover roles and unit types.</p>
+      <p>Costs (Requisition + Power, or Dominion for Necrons), build requirements, squad size and HP for every recruitable unit — listed per faction on the <a href="/space-marines/">Space Marine</a>, <a href="/orks/">Ork</a>, <a href="/necrons/">Necron</a> and <a href="/adeptus-mechanicus/">Adeptus Mechanicus</a> unit pages. The community database also tracks armour, speed and damage multipliers.</p>
+    </div>
+    <div class="faq">
+      <h3>What is the cheapest unit in Dawn of War 4?</h3>
+      <p>Gretchin (Orks) at 50 Requisition and Canoptek Scarabs (Necrons) at 6 Dominion are the cheapest units in the game. Among line squads, Skitarii Rangers and Vanguards cost 100 Requisition, Ork Boyz 160, Necron Warriors 12 Dominion and Space Marine Intercessors 400.</p>
     </div>
     <div class="faq">
       <h3>How do you group units in Dawn of War 4?</h3>
-      <p>You can multi-select squads and assign them to control groups in-game. On this site the roster can be filtered by faction, and units are grouped by type — infantry, walkers and vehicles, constructs, commanders, monsters and reserves. See the <a href="/build-order/">build order</a> page for which units common openers build toward.</p>
+      <p>You can multi-select squads and assign them to control groups in-game (Ctrl + number). On this site the roster can be filtered by faction, and units are grouped by type — line infantry, melee and jump infantry, ranged specialists, walkers, vehicles, constructs, commanders and monsters. See the <a href="/build-order/">build order</a> page for which units common openers build toward.</p>
     </div>
   </section>
 <script>
@@ -291,7 +331,7 @@ footer p{margin-bottom:8px;font-size:13px}
 
 <footer>
   <div class="wrap">
-    <p><b>Sources:</b> KING Art faction deep dives and Steam announcements, <a href="https://www.wargamer.com/warhammer-40k-dawn-of-war-4/units" rel="nofollow noopener" target="_blank">Wargamer unit roster</a>, <a href="https://gamewatcher.com/warhammer-40k-dawn-of-war-4/units/canoptek-scarabs" rel="nofollow noopener" target="_blank">GameWatcher unit pages</a>, <a href="https://dawnofwar4.mgn.gg/units-list" rel="nofollow noopener" target="_blank">MGN unit list</a> and <a href="https://dow4builds.win/" rel="nofollow noopener" target="_blank">DoW4Builds</a> (build orders). Data checked 18 December 2026.</p>
+    <p><b>Sources:</b> KING Art official announcements and Steam patch notes (Patch 1, 10 Dec; Patch 2, 17 Dec; 18 Dec development update; 22 Dec message), <a href="https://www.wargamer.com/warhammer-40k-dawn-of-war-4/units" rel="nofollow noopener" target="_blank">Wargamer unit roster</a>, <a href="https://gamewatcher.com/warhammer-40k-dawn-of-war-4/units/canoptek-scarabs" rel="nofollow noopener" target="_blank">GameWatcher unit pages</a>, <a href="https://dawnofwar4.mgn.gg/units-list" rel="nofollow noopener" target="_blank">MGN unit list</a>, the <a href="https://dawnofwar4.wikitactics.com/units" rel="nofollow noopener" target="_blank">Wikitactics community stat database</a> (costs, HP and build requirements, updated 21 December 2026) and <a href="https://outputlag.com/guides/dawn-of-war-4-build-orders/" rel="nofollow noopener" target="_blank">OutputLag</a> plus <a href="https://dow4builds.win/" rel="nofollow noopener" target="_blank">DoW4Builds</a> (build orders). Data checked 27 December 2026.</p>
     <p class="legal-links"><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></p>
     <p class="disclaimer">Unofficial fan resource. Warhammer 40,000 and Dawn of War are trademarks of their respective owners; this site is not affiliated with KING Art, Deep Silver, Games Workshop or Sega. Facts and figures come from public announcements and community sources, and may change with patches. No liability is accepted for decisions made based on this page.</p>
   </div>
