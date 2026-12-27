@@ -42,6 +42,10 @@ a{color:var(--accent)}
 #q{width:100%;padding:11px 13px;font-size:15px;font-family:inherit;border:1px solid var(--line);border-radius:9px}
 .count{font-size:13px;color:var(--muted);margin-top:8px}
 table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0 18px;background:var(--card)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0 18px}
+.tw table{margin:0;min-width:560px}
+.steps td:first-child{white-space:nowrap;font-weight:600;color:var(--ink)}
+.lead-ans{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:9px;padding:12px 14px;margin:0 0 10px;font-size:14.5px;color:var(--ink)}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:#f5f4ef;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:600;white-space:nowrap}
 td.ctr{white-space:nowrap;color:var(--muted);font-size:13px}
@@ -62,6 +66,7 @@ footer p{margin-bottom:8px;font-size:13px}
 
 
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the best Space Marine build order in Dawn of War 4?", "acceptedAnswer": {"@type": "Answer", "text": "Chapel Barracks at the start, the three free researches, an Intercessor or Assault Intercessor Squad at 400 Requisition, then alternate squads and Auspex Shrines until you have three of each. An Armoury into Outriders is the aggressive alternative."}}, {"@type": "Question", "name": "What is the best Ork build order after Patch 2?", "acceptedAnswer": {"@type": "Answer", "text": "Boyz Fort into Stormboyz, Meganobz at 18 Waaagh!, then a Beast Snagga Hut or a Deff Dread depending on what the enemy builds. Opening Beast Snagga Hut first still works but costs more Power than before."}}, {"@type": "Question", "name": "What is the best Necron build order?", "acceptedAnswer": {"@type": "Answer", "text": "Three Convergences of Dominion with Scarabs in between, Tomb Citadel II around two minutes, Relentless Expansion, then Immortals on repeat while you keep expanding the Power Matrix."}}, {"@type": "Question", "name": "What is the best Adeptus Mechanicus build order?", "acceptedAnswer": {"@type": "Answer", "text": "Two War Cohort Altars linked to the Dominus Forgeshrine, five Skitarii Vanguard squads, network level 2 research, then Sensoriums and Thermic Plasma Regulators before the Omnissian Cult and Kataphrons."}}, {"@type": "Question", "name": "Does research cost resources in Dawn of War 4?", "acceptedAnswer": {"@type": "Answer", "text": "No. All research is free and only takes time. Each building researches one item at a time."}}, {"@type": "Question", "name": "How do you beat Necrons in Dawn of War 4?", "acceptedAnswer": {"@type": "Answer", "text": "Hit them early. Necrons are weakest before Tomb Citadel II and their first Immortals, roughly the first four minutes. Space Marines can also lean on the buffed Redemptor Dreadnought after Patch 2."}}]}</script>
 </head>
 <body>
 
@@ -84,12 +89,11 @@ footer p{margin-bottom:8px;font-size:13px}
 
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Dawn of War 4 units</a> / Build order</nav>
   <h1>Dawn of War 4 Build Order</h1>
-  <p class="lede">Common Dawn of War 4 openers for all four factions — what each one is for, and which units it builds around.</p>
+  <p class="lede">Dawn of War 4 build orders for all four factions after Patch 2: step-by-step openers with costs, the units each one builds toward, and what Patch 1 and Patch 2 changed.</p>
 
   <div class="fresh">
-    <div><b>Data checked 18 December 2026.</b> Opener descriptions summarised from the community build orders published on DoW4Builds. Build orders go out of date with patches.</div>
+    <div><b>Checked against Patch 2 (17 December 2026) · page updated 27 December 2026.</b> Step-by-step openers summarised from OutputLag's Patch 2 build-order guide; other community openers from DoW4Builds. Costs are current skirmish/multiplayer values from the community stat database. Build orders go out of date with patches — verify before acting.</div>
   </div>
-  <div style="background:#fff;border:1px solid #e2e2dc;border-left:3px solid #c8402e;border-radius:9px;padding:12px 14px;margin-top:10px;font-size:14px;color:#5f5e5a"><b style="color:#1a1a1a">Patch 2 (17 Dec 2026):</b> balance changes focused on the Orks and Walker units, plus gameplay and stability fixes, quality-of-life improvements, and 100+ new Space Marine decals in the editor. Individual unit notes here were compiled before Patch 2 — verify before acting.</div>
 
   <section>
     <h2>What a build order is in Dawn of War 4</h2>
@@ -126,9 +130,150 @@ footer p{margin-bottom:8px;font-size:13px}
     <p>For a first look at the unit each opener builds towards, see the <a href="/">full Dawn of War 4 unit roster</a>.</p>
   </section>
 
+  <section id="detailed">
+    <h2>Step-by-step build orders after Patch 2</h2>
+    <p>These four openers are current for Patch 2 (17 December 2026) and assume a standard 1v1 skirmish or ranked match. Timings are targets, not stopwatch marks: a lost fight or a large map moves every step later. Summarised from <a href="https://outputlag.com/guides/dawn-of-war-4-build-orders/" rel="nofollow noopener" target="_blank">OutputLag's Patch 2 build-order guide</a>, with costs cross-checked against the community stat database.</p>
+
+    <h3>Space Marines: Chapel Barracks first, then Auspex Shrines</h3>
+    <p>You start with the Chapter Keep, two Tarantula Turrets and one Infiltrator Squad. That Infiltrator beats every other faction's starting unit one on one apart from Necron Scarabs, so it can leave the base alone. Space Marine infantry costs 350–450 Requisition per squad, so every purchase has to do something.</p>
+    <div class="tw"><table class="steps">
+      <thead><tr><th>Step</th><th>Action</th><th>Cost</th></tr></thead>
+      <tbody>
+        <tr><td>0:00</td><td>Send Infiltrators to the nearest Requisition Point and shift-queue two more; build the Chapel Barracks.</td><td>200 Requisition</td></tr>
+        <tr><td>Barracks done</td><td>Queue the three free researches: Take And Hold, Enhanced Physiology, Vanguard Tactics.</td><td>Free</td></tr>
+        <tr><td>Under 1:00</td><td>First Intercessor or Assault Intercessor Squad.</td><td>400 Requisition</td></tr>
+        <tr><td>Next</td><td>Auspex Shrine I on your safest Requisition Point.</td><td>50 Requisition + 15 Power</td></tr>
+        <tr><td>Next</td><td>Strategium, then Not One Backwards Step if you went Assault Intercessors.</td><td>100 Requisition + 5 Power</td></tr>
+        <tr><td>Repeat</td><td>Alternate one squad and one Auspex Shrine until you have three of each.</td><td>400 Req / 50 Req + 15 Power</td></tr>
+        <tr><td>Then</td><td>Fully upgrade your first Power Node, add wargear or a Thunderhawk Relay, then Auspex Shrine II and the Sanctum.</td><td>Shrine II: 70 Req + 30 Power; Sanctum: 400 Req + 25 Power</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>Transitions:</b> Armoury (400 Requisition + 45 Power) into Outrider Squads (450 Req + 15 Power each) is the aggressive option — two or three Outriders plus the Chaplain hit retreating squads and buildings hard, but bikes fall off later. Since Patch 2, Armoury into Redemptor Dreadnought (550 Req + 65 Power) is the strong heavy transition, especially against Necrons. Turn on auto-reinforce by right-clicking a squad's reinforce button so veteran squads stay topped up. Research order: Take And Hold first if the Barracks finishes early; Enhanced Physiology if most points are already taken; Vanguard Tactics second or third either way.</p>
+
+    <h3>Orks after Patch 2: Boyz Fort into Stormboyz and Meganobz</h3>
+    <p>Orks start with a Gretchin squad and a Shoota Boyz squad. Every Ork infantry squad can put up buildings, so production goes where the fight is. Waaagh! fills from dealing damage, capturing, building Waaagh! Banners and gaining veterancy, and it gates commanders, units and research.</p>
+    <div class="tw"><table class="steps">
+      <thead><tr><th>Step</th><th>Action</th><th>Cost</th></tr></thead>
+      <tbody>
+        <tr><td>0:00</td><td>Gretchin take the closest Requisition Point; Shoota Boyz scout and contest the next one.</td><td>Starting units</td></tr>
+        <tr><td>Early</td><td>Boyz Fort on the point you plan to hold, built by whichever squad is nearest.</td><td>150 Requisition</td></tr>
+        <tr><td>Early</td><td>Listenin' Shack I on a safe Requisition Point (45 seconds — start it early).</td><td>100 Requisition + 10 Power</td></tr>
+        <tr><td>Next</td><td>Stormboyz — hold the jump until you can land it on a ranged squad.</td><td>180 Requisition + 5 Power</td></tr>
+        <tr><td>Next</td><td>Waaagh! Banners on points you can defend.</td><td>70 Requisition each</td></tr>
+        <tr><td>18 Waaagh!</td><td>Meganobz, first onto the contested point.</td><td>320 Requisition + 40 Power</td></tr>
+        <tr><td>Then</td><td>Beast Snagga Hut for 'Arder Armour and Squighog Boyz, or Scrap 'Eap for a Deff Dread.</td><td>Hut: 130 Req + 15 Power; Dread: 380 Req + 40 Power</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>Why Hut-first is out:</b> before Patch 2 the standard Ork opener was Beast Snagga Hut straight away into four or five Beast Snagga squads. The hut now costs 130 Requisition + 15 Power (was 100 + 5), each Snagga squad lost HP (datamine: 3,000 → 2,300) and a point of armour, and Thump Guns lost most of their bonus against vehicles and buildings. Stormboyz are 30 Requisition cheaper and Meganobz are cheaper, tougher and have an invulnerable save. A Boyz Fort costs no Power, which leaves early Power for Listenin' Shacks.</p>
+    <p><b>Other Ork notes:</b> Beastboss is the cheapest commander (375 Requisition + 20 Power, 10 Waaagh!); Warboss needs 18 Waaagh!. Free Boyz at maximum Waaagh! still pay upkeep — twenty free squads drain income badly enough that you cannot afford anything good. Build a Beast Snagga Hut at some point even without Snaggas: its 'Arder Armour research is free and adds armour to every Ork infantry squad. Pick the third building from what you see — Beast Snagga Hut and Squighog Boyz (HP up from 1,500 to 2,100) chase lone squads; a Deff Dread soaks anti-infantry fire on an infantry line.</p>
+
+    <h3>Necrons: Convergences first, Tomb Citadel II at two minutes, then Immortals</h3>
+    <p>Necrons start with a Necron Warriors squad and a Canoptek Scarabs squad and pay for everything with Dominion. Dominion comes mostly from how much of the map the Power Matrix covers, and every structure must be placed inside the Matrix; captured points still matter mainly so the opponent does not get them for free.</p>
+    <div class="tw"><table class="steps">
+      <thead><tr><th>Step</th><th>Action</th><th>Cost</th></tr></thead>
+      <tbody>
+        <tr><td>0:00</td><td>Start the free Tomb Citadel research (Engrammatic Imprinting, then Territorial Imperative). Scarabs contest points; Warriors take the closest point inside the Matrix.</td><td>Free</td></tr>
+        <tr><td>First minute</td><td>Two or three Convergences of Dominion (one each side of the Citadel, one in front), with a Scarab squad between every other one.</td><td>7 Dominion each; Scarabs 6</td></tr>
+        <tr><td>Early</td><td>Teleport Sentry Pylons forward to cover the points your Scarabs fight over.</td><td>Free</td></tr>
+        <tr><td>About 2:00</td><td>Tomb Citadel II, then Relentless Expansion research.</td><td>15 Dominion</td></tr>
+        <tr><td>Then</td><td>Immortals on repeat, Protocol Relay I on captured Requisition Points, more Convergences.</td><td>Immortals 20; Relay 10</td></tr>
+        <tr><td>If needed</td><td>Resurrection Gallery to bring back lost squads; Power Crucible on Power Nodes to cut unit costs.</td><td>25 / 10 Dominion</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>Necron notes:</b> keep adding Convergences until income stops rising — community testing puts the Dominion cap near 100, with returns dropping once the Matrix covers about half the map. Units reinforce faster and heal on the Matrix, so fight on your own ground. Mass Immortals (20 Dominion, Tomb Citadel II) because they handle every target type; Warriors are better as base defence and on choke points. The Skorpekh Lord (60) is the aggressive alternative to an early Citadel II, and the Chronomancer (45) is the cheaper commander. Your weakest window is the first three or four minutes before Immortals arrive: keep the army between the enemy and your Tomb Citadel. Since Patch 1, Translocation Science only teleports units inside your own Power Matrix, so older base-drop openers no longer work.</p>
+
+    <h3>Adeptus Mechanicus: two Altars and a Skitarii swarm</h3>
+    <p>AdMech starts with two Skitarii Vanguard squads and a Cybernetica Datasmith. Buildings feed the Noosphere network: a higher network level unlocks research and discounts units, so where each building is placed matters as much as what you build.</p>
+    <div class="tw"><table class="steps">
+      <thead><tr><th>Step</th><th>Action</th><th>Cost</th></tr></thead>
+      <tbody>
+        <tr><td>0:00</td><td>One Vanguard squad to a Power Node, one to a Requisition Point, then shift-queue more points.</td><td>Starting units</td></tr>
+        <tr><td>0:00</td><td>Datasmith builds a War Cohort Altar linked to the Dominus Forgeshrine, then a second Altar linked to the first.</td><td>85 Requisition each</td></tr>
+        <tr><td>0:00</td><td>Queue the free research at the Dominus Forgeshrine.</td><td>Free</td></tr>
+        <tr><td>First Altar done</td><td>Three more Skitarii Vanguards, five in total; send them to a second Power Node.</td><td>100 Requisition each</td></tr>
+        <tr><td>Second Altar done</td><td>Network level 2: queue one research in each Altar so they run in parallel.</td><td>Free</td></tr>
+        <tr><td>Then</td><td>Sensoriums on safe Requisition Points, Thermic Plasma Regulators on Power Nodes.</td><td>Sensorium I: 150 Req + 10 Power; Regulator: 150 Req</td></tr>
+        <tr><td>About 5:00</td><td>Omnissian Cult, then Kataphron Destroyers (ranged) or Kataphron Breachers (anti-armour).</td><td>Cult: 120 Req + 10 Power; Kataphrons: 190 Req + 15 Power</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>AdMech notes:</b> don't mass Ruststalkers any more — Patch 1 cut their damage and armour penetration, cut their damage against vehicles and structures, and raised their cost (300 Requisition + 35 Power). One or two squads to answer melee and catch retreating units still make sense. A calmer version skips the second Altar for an early Omnissian Cult and a squad of Skitarii Rangers, then goes into Kataphron Breachers. Connect everything: an Altar that is not linked to the network does not raise the network level. Use Cogitator Relays (50 Requisition) where a building will not fit, and upgrade the points closest to your base first.</p>
+  </section>
+
+  <section id="patch-impact">
+    <h2>What Patch 1 and Patch 2 changed for your opener</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Change</th><th>Patch</th><th>What it means for your build</th></tr></thead>
+      <tbody>
+        <tr><td>Beast Snagga Hut 100 Req + 5 Power → 130 + 15</td><td class="ctr">2</td><td>Hut-first Orks spend more Power before their first Snagga</td></tr>
+        <tr><td>Beast Snagga Boyz HP 3,000 → 2,300, armour 3 → 2</td><td class="ctr">2</td><td>Snagga spam trades worse; mix in other units</td></tr>
+        <tr><td>Stormboyz 210 → 180 Requisition, more HP and melee damage</td><td class="ctr">2</td><td>Boyz Fort into Stormboyz is the cheaper early pressure</td></tr>
+        <tr><td>Meganobz 350 → 320 Requisition, 15% invulnerable save</td><td class="ctr">2</td><td>Buy them the moment you reach 18 Waaagh!</td></tr>
+        <tr><td>Deff Dread 430 → 380 Requisition, HP 4,000 → 5,000</td><td class="ctr">2</td><td>A real answer to infantry lines</td></tr>
+        <tr><td>Wurrboy 200 Req + 30 Power → 350 + 55</td><td class="ctr">2</td><td>No longer a cheap early damage pick</td></tr>
+        <tr><td>Redemptor Dreadnought: more HP and damage, 10% invulnerable save, Armour of Contempt; Power 55 → 65</td><td class="ctr">2</td><td>Armoury into Redemptor is a strong Space Marine transition, especially against Necrons</td></tr>
+        <tr><td>Captain (Cyrus) Instigator Bolt Rifle range 90 → 60</td><td class="ctr">2</td><td>Captain openers can no longer outrange Deathmarks</td></tr>
+        <tr><td>Necron Dominion income fixed on ten 4- and 6-player maps</td><td class="ctr">2</td><td>Necrons reach their income cap faster in 2v2 and 3v3</td></tr>
+        <tr><td>Deffkoptas 300 → 280, Gunwagon 500 → 450 Requisition; Eliminator range 70 → 60</td><td class="ctr">2</td><td>Game-file datamine: small cost cuts for Ork vehicles, shorter Eliminator reach</td></tr>
+        <tr><td>Sicarian Ruststalkers: less damage, far less against vehicles and buildings, higher cost</td><td class="ctr">1</td><td>AdMech openers use one or two, not a wall of them</td></tr>
+        <tr><td>All HQ buildings get more health</td><td class="ctr">1</td><td>Early HQ snipes and base races are harder</td></tr>
+        <tr><td>Translocation Science limited to your own Power Matrix</td><td class="ctr">1</td><td>No more Necron teleport onto the enemy HQ</td></tr>
+      </tbody>
+    </table></div>
+    <p>Figures marked as datamine come from the game files as reported by community sources; the official notes describe those changes without numbers. Full official notes: <a href="https://store.steampowered.com/news/app/2272360" rel="nofollow noopener" target="_blank">Dawn of War IV news on Steam</a>.</p>
+  </section>
+
+  <section id="matchups">
+    <h2>Adjusting each opener for the matchup</h2>
+    <div class="tw"><table>
+      <thead><tr><th>You play</th><th>Against</th><th>Change this</th></tr></thead>
+      <tbody>
+        <tr><td class="u">Any faction</td><td>Necrons</td><td>Push in the first four minutes, before Tomb Citadel II and the Immortals. A slow, greedy opener lets Necrons reach their income cap and outproduce you.</td></tr>
+        <tr><td class="u">Space Marines</td><td>Orks</td><td>Don't take long early fights against cheap Boyz. Give Assault Intercessors the Power Sword and Hand Flamer and wait for a two-squad advantage before committing.</td></tr>
+        <tr><td class="u">Space Marines</td><td>Adeptus Mechanicus</td><td>Their weak point is melee. A second Infiltrator plus one or two Assault Intercessors with Jump Packs breaks up Skitarii lines.</td></tr>
+        <tr><td class="u">Orks</td><td>Space Marines / AdMech</td><td>Get Slugga Boyz or Stormboyz out early to jump ranged squads; keep Stormboyz behind cover until the enemy shows where their guns are.</td></tr>
+        <tr><td class="u">Adeptus Mechanicus</td><td>Orks</td><td>Orks bring numbers: match them with more Skitarii and a second Ruststalker squad before upgrading points.</td></tr>
+        <tr><td class="u">Necrons</td><td>Orks</td><td>Four or five Scarab squads work well — they kill Gretchin and keep Boyz from capturing.</td></tr>
+        <tr><td class="u">Necrons</td><td>Adeptus Mechanicus</td><td>Ruststalkers punish badly placed Warriors and Immortals. Fight under your Sentry Pylons until your army is bigger.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="rules">
+    <h2>Rules every Dawn of War 4 opener depends on</h2>
+    <ul>
+      <li><b>Research is free.</b> It costs no resources, only time. Each building researches one item at a time, and two buildings research in parallel — spread the queue.</li>
+      <li><b>Research time does not grow.</b> Each research takes the time on its tooltip however much you have already finished.</li>
+      <li><b>Upkeep is real.</b> Every squad drains Requisition per minute — an Assault Intercessor Squad costs 32 a minute. Idle units starve your next purchase.</li>
+      <li><b>Death refunds half.</b> On default settings a destroyed unit refunds half its cost, so trading a weak squad to save a veteran one is often right.</li>
+      <li><b>Team games share income.</b> In 2v2 and 3v3 Requisition and Power are pooled across the team: if you earn more than an ally, part of your income goes to them, and the other way round.</li>
+    </ul>
+  </section>
+
+  <section id="mistakes">
+    <h2>Common mistakes that wreck a Dawn of War 4 opener</h2>
+    <ul>
+      <li><b>Following a launch-week Ork build.</b> The Beast Snagga Hut now costs 130 Requisition + 15 Power. Open Boyz Fort unless you have Power to spare.</li>
+      <li><b>Forgetting free research.</b> Queue it the moment each building finishes; it costs nothing but a click.</li>
+      <li><b>Upgrading far-away points first.</b> Shrines, Listenin' Shacks and Sensoriums belong on the points nearest your base; the defender usually wins the contested ones.</li>
+      <li><b>Placing a Necron Convergence too far out.</b> Convergences are fragile — expand the Matrix only as far as your army can cover.</li>
+      <li><b>Leaving the HQ open.</b> Keep your army between the enemy and your HQ; base races still decide games even after Patch 1's HQ health buff.</li>
+      <li><b>Massing Ruststalkers as AdMech.</b> After Patch 1 they cost more and do little to vehicles — move into Kataphrons and the Omnissian Cult.</li>
+    </ul>
+  </section>
+
   <section>
-    <h2>Where to find the detailed build orders</h2>
-    <p>The community collection at <a href="https://dow4builds.win/" rel="nofollow noopener" target="_blank">DoW4Builds</a> lists 17 build orders with full steps, contributor names and ratings, sorted by faction. It is the most complete source we found; the openers above are summarised from it.</p>
+    <h2>Dawn of War 4 build order FAQ</h2>
+    <div class="faq"><h3>What is the best Space Marine build order in Dawn of War 4?</h3><p>Chapel Barracks at the start, the three free researches, an Intercessor or Assault Intercessor Squad at 400 Requisition, then alternate squads and Auspex Shrines until you have three of each. An Armoury into Outriders is the aggressive alternative.</p></div>
+    <div class="faq"><h3>What is the best Ork build order after Patch 2?</h3><p>Boyz Fort into Stormboyz, Meganobz at 18 Waaagh!, then a Beast Snagga Hut or a Deff Dread depending on what the enemy builds. Opening Beast Snagga Hut first still works but costs more Power than before.</p></div>
+    <div class="faq"><h3>What is the best Necron build order?</h3><p>Three Convergences of Dominion with Scarabs in between, Tomb Citadel II around two minutes, Relentless Expansion, then Immortals on repeat while you keep expanding the Power Matrix.</p></div>
+    <div class="faq"><h3>What is the best Adeptus Mechanicus build order?</h3><p>Two War Cohort Altars linked to the Dominus Forgeshrine, five Skitarii Vanguard squads, network level 2 research, then Sensoriums and Thermic Plasma Regulators before the Omnissian Cult and Kataphrons.</p></div>
+    <div class="faq"><h3>Does research cost resources in Dawn of War 4?</h3><p>No. All research is free and only takes time. Each building researches one item at a time.</p></div>
+    <div class="faq"><h3>How do you beat Necrons in Dawn of War 4?</h3><p>Hit them early. Necrons are weakest before Tomb Citadel II and their first Immortals, roughly the first four minutes. Space Marines can also lean on the buffed Redemptor Dreadnought after Patch 2.</p></div>
+  </section>
+
+  <section>
+    <h2>Where to find more build orders</h2>
+    <p>The community collection at <a href="https://dow4builds.win/" rel="nofollow noopener" target="_blank">DoW4Builds</a> lists 17 build orders with full steps, contributor names and ratings, sorted by faction. The alternative openers in the table above are summarised from it. <a href="https://outputlag.com/guides/dawn-of-war-4-build-orders/" rel="nofollow noopener" target="_blank">OutputLag</a> keeps its four Patch 2 openers updated with patch changes.</p>
   </section>
 
 
@@ -136,7 +281,7 @@ footer p{margin-bottom:8px;font-size:13px}
 
 <footer>
   <div class="wrap">
-    <p><b>Sources:</b> KING Art faction deep dives and Steam announcements, <a href="https://www.wargamer.com/warhammer-40k-dawn-of-war-4/units" rel="nofollow noopener" target="_blank">Wargamer unit roster</a>, <a href="https://gamewatcher.com/warhammer-40k-dawn-of-war-4/units/canoptek-scarabs" rel="nofollow noopener" target="_blank">GameWatcher unit pages</a>, <a href="https://dawnofwar4.mgn.gg/units-list" rel="nofollow noopener" target="_blank">MGN unit list</a> and <a href="https://dow4builds.win/" rel="nofollow noopener" target="_blank">DoW4Builds</a> (build orders). Data checked 18 December 2026.</p>
+    <p><b>Sources:</b> KING Art official announcements and Steam patch notes (Patch 1, 10 Dec; Patch 2, 17 Dec; 18 Dec development update; 22 Dec message), <a href="https://www.wargamer.com/warhammer-40k-dawn-of-war-4/units" rel="nofollow noopener" target="_blank">Wargamer unit roster</a>, <a href="https://gamewatcher.com/warhammer-40k-dawn-of-war-4/units/canoptek-scarabs" rel="nofollow noopener" target="_blank">GameWatcher unit pages</a>, <a href="https://dawnofwar4.mgn.gg/units-list" rel="nofollow noopener" target="_blank">MGN unit list</a>, the <a href="https://dawnofwar4.wikitactics.com/units" rel="nofollow noopener" target="_blank">Wikitactics community stat database</a> (costs, HP and build requirements, updated 21 December 2026) and <a href="https://outputlag.com/guides/dawn-of-war-4-build-orders/" rel="nofollow noopener" target="_blank">OutputLag</a> plus <a href="https://dow4builds.win/" rel="nofollow noopener" target="_blank">DoW4Builds</a> (build orders). Data checked 27 December 2026.</p>
     <p class="legal-links"><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></p>
     <p class="disclaimer">Unofficial fan resource. Warhammer 40,000 and Dawn of War are trademarks of their respective owners; this site is not affiliated with KING Art, Deep Silver, Games Workshop or Sega. Facts and figures come from public announcements and community sources, and may change with patches. No liability is accepted for decisions made based on this page.</p>
   </div>
