@@ -42,6 +42,10 @@ a{color:var(--accent)}
 #q{width:100%;padding:11px 13px;font-size:15px;font-family:inherit;border:1px solid var(--line);border-radius:9px}
 .count{font-size:13px;color:var(--muted);margin-top:8px}
 table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0 18px;background:var(--card)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0 18px}
+.tw table{margin:0;min-width:560px}
+.steps td:first-child{white-space:nowrap;font-weight:600;color:var(--ink)}
+.lead-ans{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:9px;padding:12px 14px;margin:0 0 10px;font-size:14.5px;color:var(--ink)}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:#f5f4ef;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:600;white-space:nowrap}
 td.ctr{white-space:nowrap;color:var(--muted);font-size:13px}
@@ -62,7 +66,7 @@ footer p{margin-bottom:8px;font-size:13px}
 
 
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many Space Marine units are in Dawn of War 4?", "acceptedAnswer": {"@type": "Answer", "text": "19 Space Marine units and commanders are confirmed by name: 13 core units plus Drop Pod, the Dark Angels exclusives Deathwing and Ravenwing, and two commanders (Phobos Captain, Lion El'Jonson)."}}, {"@type": "Question", "name": "Which Space Marine units are Dark Angels only?", "acceptedAnswer": {"@type": "Answer", "text": "Deathwing, Ravenwing and Lion El'Jonson. Everything else is shared with the Blood Ravens."}}, {"@type": "Question", "name": "What is the best Space Marine unit?", "acceptedAnswer": {"@type": "Answer", "text": "There is no single ranking. Intercessors and Assault Intercessors are the backbone; Terminators and the Redemptor Dreadnought are the heavy hitters; Eliminators are the sniper option. Check the role notes above."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many Space Marine units are in Dawn of War 4?", "acceptedAnswer": {"@type": "Answer", "text": "19 Space Marine units and commanders are confirmed by name: 13 core units plus Drop Pod, the Dark Angels exclusives Deathwing and Ravenwing, and two commanders (Phobos Captain, Lion El'Jonson)."}}, {"@type": "Question", "name": "Which Space Marine units are Dark Angels only?", "acceptedAnswer": {"@type": "Answer", "text": "Deathwing, Ravenwing and Lion El'Jonson. Everything else is shared with the Blood Ravens."}}, {"@type": "Question", "name": "What is the best Space Marine unit?", "acceptedAnswer": {"@type": "Answer", "text": "There is no single ranking. Intercessors and Assault Intercessors are the backbone; Terminators and the Redemptor Dreadnought are the heavy hitters; Eliminators are the sniper option. Check the role notes above."}}, {"@type": "Question", "name": "How much do Space Marine units cost in Dawn of War 4?", "acceptedAnswer": {"@type": "Answer", "text": "Intercessor Squads cost 400 Requisition with no Power, Infiltrator Squads 350. Heavy options need Power: Terminators 550 Req + 40 Power, Redemptor Dreadnought 550 Req + 65 Power, Repulsor Executioner 700 Req + 85 Power. Commanders come from the Chapter Keep: Captain (Cyrus) 350 + 30, Chaplain 550 + 40, Chief Librarian 350 + 50, Company Master 450 + 50."}}, {"@type": "Question", "name": "What changed for Space Marines in Patch 2?", "acceptedAnswer": {"@type": "Answer", "text": "The Redemptor Dreadnought and Invictor Warsuit were buffed: more HP and damage, both gain Armour of Contempt on a kill or new veterancy level, and the Redemptor also gained an invulnerable save (datamine: 10%) at a higher Power cost (65). Captain (Cyrus) lost Instigator Bolt Rifle range (datamine: 90 to 60) and has a longer Combi-Plasma cooldown."}}, {"@type": "Question", "name": "Which Space Marine commander should I build first?", "acceptedAnswer": {"@type": "Answer", "text": "Captain (Cyrus) is the cheapest at 350 Requisition + 30 Power and builds from the Chapter Keep. Chaplain (550 + 40) suits melee and Outrider builds; Chief Librarian (350 + 50) and Company Master (450 + 50) cost more Power."}}]}</script>
 </head>
 <body>
 
@@ -88,7 +92,7 @@ footer p{margin-bottom:8px;font-size:13px}
   <p class="lede">All 19 Space Marine squads, walkers, tanks and commanders in Dawn of War 4 — including the Deathwing and Ravenwing units exclusive to the Dark Angels.</p>
 
   <div class="fresh">
-    <div><b>Data checked 18 December 2026.</b> Compiled from KING Art's faction deep dives, Wargamer's roster, GameWatcher unit pages and MGN's unit list. Balances change with patches.</div>
+    <div><b>Data checked 27 December 2026.</b> Roster compiled from KING Art's faction deep dives, Wargamer, GameWatcher and MGN (checked 18 December 2026). Costs, HP and build requirements from the community stat database at wikitactics (updated 21 December 2026). Patch changes from KING Art's official Patch 1 and Patch 2 notes.</div>
   </div>
 
   <section>
@@ -117,6 +121,46 @@ footer p{margin-bottom:8px;font-size:13px}
         <tr><td class="u">Lion El&#x27;Jonson</td><td class="ctr">Commander</td><td>Dark Angels Primarch; small role</td></tr>
       </tbody>
     </table>
+  </section>
+
+  <section id="stats">
+    <h2>Space Marines unit costs, stats and requirements</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Unit</th><th>Role</th><th>Primary weapon</th><th>Cost</th><th>Requires</th><th>Squad</th><th>HP</th></tr></thead>
+      <tbody>
+        <tr><td class="u">Assault Intercessor Squad</td><td>Melee infantry</td><td>Heavy Bolt Pistol</td><td class="ctr">400 Req</td><td>Chapel Barracks</td><td class="ctr">5</td><td class="ctr">1,700</td></tr>
+        <tr><td class="u">Bladeguard Veteran Squad</td><td>Melee infantry</td><td>Power sword</td><td class="ctr">500 Req + 20 Power</td><td>Sanctum</td><td class="ctr">3</td><td class="ctr">2,400</td></tr>
+        <tr><td class="u">Captain (Cyrus)</td><td>Commander</td><td>Instigator Bolt Rifle</td><td class="ctr">350 Req + 30 Power</td><td>Chapter Keep</td><td class="ctr">1</td><td class="ctr">800</td></tr>
+        <tr><td class="u">Chaplain</td><td>Commander</td><td>Twin Bolt-rifle</td><td class="ctr">550 Req + 40 Power</td><td>Chapter Keep</td><td class="ctr">1</td><td class="ctr">1,600</td></tr>
+        <tr><td class="u">Chief Librarian</td><td>Commander</td><td>Heavy Bolt Pistol</td><td class="ctr">350 Req + 50 Power</td><td>Chapter Keep</td><td class="ctr">1</td><td class="ctr">2,000</td></tr>
+        <tr><td class="u">Company Master</td><td>Commander</td><td>Storm Bolter</td><td class="ctr">450 Req + 50 Power</td><td>Chapter Keep</td><td class="ctr">1</td><td class="ctr">3,000</td></tr>
+        <tr><td class="u">Eliminator Squad</td><td>Sniper infantry</td><td>Bolt Sniper</td><td class="ctr">450 Req</td><td>Chapel Barracks</td><td class="ctr">3</td><td class="ctr">900</td></tr>
+        <tr><td class="u">Eradicator Squad</td><td>Anti-armour infantry</td><td>Melta Rifle</td><td class="ctr">450 Req + 20 Power</td><td>Sanctum</td><td class="ctr">3</td><td class="ctr">1,800</td></tr>
+        <tr><td class="u">Gladiator Reaper</td><td>Anti-infantry vehicle</td><td>Twin Heavy Onslaught Gatling Cannon</td><td class="ctr">600 Req + 65 Power</td><td>Armoury</td><td class="ctr">1</td><td class="ctr">6,800</td></tr>
+        <tr><td class="u">Gladiator Valiant</td><td>Anti-armour vehicle</td><td>Twin Las Talon</td><td class="ctr">Reaper conversion</td><td>Gladiator Reaper (Valiant Pattern)</td><td class="ctr">1</td><td class="ctr">6,800</td></tr>
+        <tr><td class="u">Infiltrator Squad</td><td>Light infantry</td><td>Bolt Carbine</td><td class="ctr">350 Req</td><td>Chapter Keep / Chapel Barracks</td><td class="ctr">5</td><td class="ctr">1,100</td></tr>
+        <tr><td class="u">Intercessor Squad</td><td>All-purpose infantry</td><td>Bolt Rifle</td><td class="ctr">400 Req</td><td>Chapel Barracks</td><td class="ctr">5</td><td class="ctr">1,400</td></tr>
+        <tr><td class="u">Invictor Tactical Warsuit</td><td>Anti-infantry walker</td><td>Incendium Cannon</td><td class="ctr">470 Req + 40 Power</td><td>Chapel Barracks</td><td class="ctr">1</td><td class="ctr">4,300</td></tr>
+        <tr><td class="u">Lion El&#x27;Jonson</td><td>Primarch</td><td>Melee attack</td><td class="ctr">Campaign only</td><td>Not fieldable in skirmish</td><td class="ctr">1</td><td class="ctr">17,500</td></tr>
+        <tr><td class="u">Outrider Squad</td><td>Melee infantry (bikes)</td><td>Twin Bolt-rifle</td><td class="ctr">450 Req + 15 Power</td><td>Armoury</td><td class="ctr">3</td><td class="ctr">1,950</td></tr>
+        <tr><td class="u">Redemptor Dreadnought</td><td>All-purpose walker</td><td>Heavy Onslaught Gatling Cannon</td><td class="ctr">550 Req + 65 Power</td><td>Armoury / Sanctum</td><td class="ctr">1</td><td class="ctr">6,500</td></tr>
+        <tr><td class="u">Repulsor Executioner</td><td>Super-heavy vehicle</td><td>Macro Plasma Incinerator</td><td class="ctr">700 Req + 85 Power</td><td>Armoury</td><td class="ctr">1</td><td class="ctr">9,500</td></tr>
+        <tr><td class="u">Terminator Squad</td><td>Elite infantry</td><td>Storm Bolter</td><td class="ctr">550 Req + 40 Power</td><td>Sanctum</td><td class="ctr">5</td><td class="ctr">3,100</td></tr>
+      </tbody>
+    </table></div>
+    <p>Community stat database figures (wikitactics, updated 21 December 2026), sorted alphabetically. KING Art has not published an official stat sheet; "Req" is Requisition. Values change with patches — verify in game before acting on a number.</p>
+  </section>
+
+  <section id="patch">
+    <h2>Space Marines patch changes</h2>
+    <h3>Patch 2 (17 December 2026) — Walkers buffed, Captain adjusted</h3>
+<ul>
+<li><b>Redemptor Dreadnought</b> — increased HP, melee damage, Macro Plasma Incinerator and Heavy Onslaught Gatling damage, and Heavy Flamer range; increased Power cost (datamine: 55 → 65); added an Invulnerable Save (datamine: 10%) and Armour of Contempt (gained when killing an enemy unit or reaching a new veterancy level); fixed the Heavy Onslaught Gatling variant moving too close to its target on an attack order.</li>
+<li><b>Invictor Warsuit</b> — increased HP, melee damage and Twin Ironhail Autocannon damage; added Armour of Contempt (same trigger).</li>
+<li><b>Captain (Cyrus)</b> — reduced Instigator Bolt Rifle range (datamine: 90 → 60); increased Combi-Plasma ability cooldown.</li>
+</ul>
+<p>Community datamine also reports Eliminator Squad range reduced from 70 to 60.</p>
+
   </section>
 
   <section>
@@ -151,6 +195,9 @@ footer p{margin-bottom:8px;font-size:13px}
     <div class="faq"><h3>How many Space Marine units are in Dawn of War 4?</h3><p>19 Space Marine units and commanders are confirmed by name: 13 core units plus Drop Pod, the Dark Angels exclusives Deathwing and Ravenwing, and two commanders (Phobos Captain, Lion El&#x27;Jonson).</p></div>
 <div class="faq"><h3>Which Space Marine units are Dark Angels only?</h3><p>Deathwing, Ravenwing and Lion El&#x27;Jonson. Everything else is shared with the Blood Ravens.</p></div>
 <div class="faq"><h3>What is the best Space Marine unit?</h3><p>There is no single ranking. Intercessors and Assault Intercessors are the backbone; Terminators and the Redemptor Dreadnought are the heavy hitters; Eliminators are the sniper option. Check the role notes above.</p></div>
+<div class="faq"><h3>How much do Space Marine units cost in Dawn of War 4?</h3><p>Intercessor Squads cost 400 Requisition with no Power, Infiltrator Squads 350. Heavy options need Power: Terminators 550 Req + 40 Power, Redemptor Dreadnought 550 Req + 65 Power, Repulsor Executioner 700 Req + 85 Power. Commanders come from the Chapter Keep: Captain (Cyrus) 350 + 30, Chaplain 550 + 40, Chief Librarian 350 + 50, Company Master 450 + 50.</p></div>
+<div class="faq"><h3>What changed for Space Marines in Patch 2?</h3><p>The Redemptor Dreadnought and Invictor Warsuit were buffed: more HP and damage, both gain Armour of Contempt on a kill or new veterancy level, and the Redemptor also gained an invulnerable save (datamine: 10%) at a higher Power cost (65). Captain (Cyrus) lost Instigator Bolt Rifle range (datamine: 90 to 60) and has a longer Combi-Plasma cooldown.</p></div>
+<div class="faq"><h3>Which Space Marine commander should I build first?</h3><p>Captain (Cyrus) is the cheapest at 350 Requisition + 30 Power and builds from the Chapter Keep. Chaplain (550 + 40) suits melee and Outrider builds; Chief Librarian (350 + 50) and Company Master (450 + 50) cost more Power.</p></div>
   </section>
 
 
@@ -158,7 +205,7 @@ footer p{margin-bottom:8px;font-size:13px}
 
 <footer>
   <div class="wrap">
-    <p><b>Sources:</b> KING Art faction deep dives and Steam announcements, <a href="https://www.wargamer.com/warhammer-40k-dawn-of-war-4/units" rel="nofollow noopener" target="_blank">Wargamer unit roster</a>, <a href="https://gamewatcher.com/warhammer-40k-dawn-of-war-4/units/canoptek-scarabs" rel="nofollow noopener" target="_blank">GameWatcher unit pages</a>, <a href="https://dawnofwar4.mgn.gg/units-list" rel="nofollow noopener" target="_blank">MGN unit list</a> and <a href="https://dow4builds.win/" rel="nofollow noopener" target="_blank">DoW4Builds</a> (build orders). Data checked 18 December 2026.</p>
+    <p><b>Sources:</b> KING Art official announcements and Steam patch notes (Patch 1, 10 Dec; Patch 2, 17 Dec; 18 Dec development update; 22 Dec message), <a href="https://www.wargamer.com/warhammer-40k-dawn-of-war-4/units" rel="nofollow noopener" target="_blank">Wargamer unit roster</a>, <a href="https://gamewatcher.com/warhammer-40k-dawn-of-war-4/units/canoptek-scarabs" rel="nofollow noopener" target="_blank">GameWatcher unit pages</a>, <a href="https://dawnofwar4.mgn.gg/units-list" rel="nofollow noopener" target="_blank">MGN unit list</a>, the <a href="https://dawnofwar4.wikitactics.com/units" rel="nofollow noopener" target="_blank">Wikitactics community stat database</a> (costs, HP and build requirements, updated 21 December 2026) and <a href="https://outputlag.com/guides/dawn-of-war-4-build-orders/" rel="nofollow noopener" target="_blank">OutputLag</a> plus <a href="https://dow4builds.win/" rel="nofollow noopener" target="_blank">DoW4Builds</a> (build orders). Data checked 27 December 2026.</p>
     <p class="legal-links"><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></p>
     <p class="disclaimer">Unofficial fan resource. Warhammer 40,000 and Dawn of War are trademarks of their respective owners; this site is not affiliated with KING Art, Deep Silver, Games Workshop or Sega. Facts and figures come from public announcements and community sources, and may change with patches. No liability is accepted for decisions made based on this page.</p>
   </div>
